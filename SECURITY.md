@@ -44,6 +44,8 @@ Applications created from this template may parse untrusted local files. Impleme
 
 Local Form Builder re-import reads only the inert `local-form-schema` JSON block. Its field identifiers, labels, and metadata remain untrusted after parsing and after local draft restoration. Every HTML attribute sink must escape identifiers; escaping must not change stored identifiers or exported response keys. The browser regression in `tests/imported-field-ids.cjs` covers this boundary.
 
+The read-only comparison shares the inert package reader and keeps this template’s nodes detached; only validated form definitions reach the comparison. It rejects missing or duplicated field identifiers, compares matching form IDs only, and does not mutate schema, re-import the file, read responses, or persist the selected file. Filename and compared values render as text, and closing or replacing a file invalidates pending reads.
+
 ## Dependency review
 
 Before adding or upgrading a package:

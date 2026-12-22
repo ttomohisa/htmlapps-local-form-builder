@@ -5,7 +5,7 @@
 - **Name:** Local Form Builder
 - **Japanese name:** ローカルフォーム作成
 - **Slug:** `local-form-builder`
-- **Current version:** `1.0.2`
+- **Current version:** `1.1.0`
 - **One-sentence purpose:** Build a local-first form in the browser, configure validation, preview the real controls, and export the form itself as a portable standalone HTML file.
 - **Primary users:** People creating event sheets, inspection forms, surveys, checklists, and interview sheets for use on PCs, phones, or tablets without a cloud form service.
 - **Release artifacts:** `dist/index.html` and `dist/index.self-extract.html`
@@ -54,6 +54,20 @@ A user can:
 26. Preserve the re-imported `formId` and advance `formVersion` by one.
 
 The application maintains an explicit serializable form schema in memory. Generated forms persist responses when storage capability testing succeeds. Builder draft autosave and generated-form response persistence are separate local-storage workflows and are both part of the v1.0.0 stable behavior.
+
+### Builder layout in 1.1.0
+
+The workspace has one short purpose line, with the local-processing badge on the right on desktop. Desktop keeps the Fields/Form/Settings columns. In the three-column layout, the Fields and Settings panels share a bottom edge without constraining the form canvas. The field list can scroll within its panel. Phones keep three bottom work-area tabs (Form, Fields, and Settings & export); Help shows the phone instructions only in that layout. Add field and Preview remain in the form toolbar; the empty state stays compact and offers a second reachable Add field action. Settings places HTML export before draft/import management. The generated HTML and its data formats are unchanged.
+
+The existing native field drag shows a small, non-interactive image with the field icon and label alongside the insertion line; mouse drag, button-based adding/reordering and touch alternatives keep their existing data behavior. Keyboard Quick Add focuses the first field, and explicit Close/Escape returns focus to its opener. Help closes via X, Esc or a genuine backdrop click and ends in the shared collapsed About this app section with version, MIT License and the manifest's real UTC build time. The desktop footer carries version/license/source, while phones hide the informational footer.
+
+### Read-only comparison with a distributed HTML form
+
+Under HTML export, open the secondary comparison disclosure and select an earlier Local Form Builder package from the same form lineage. Bound file size at 10 MiB before reading and field count at 500. Require a supported package/schema and unique nonempty stable field IDs; unlike ordinary Import, comparison neither repairs IDs nor advances formVersion. Extract the one inert schema JSON block from detached template content. Do not attach any selected-file nodes to the page or read saved responses.
+
+Only compare canonical form definitions with matching form IDs. Report title, description, entry mode, field additions/removals, relative order of common field IDs, type/label/helper/placeholder, required state, defaults, choices and supported validation settings. Compare choice order among shared values, treating checkbox-group defaults as a selection rather than a click order. Ignore formVersion, filename, language metadata, and generator metadata; insertion/removal alone does not reorder common fields.
+
+Show an explicit no-differences state, changes with prior/current values, and actionable unavailable messages for other forms or unreadable/unsupported files. Render values as text and mark long excerpts shortened; compare full values. Update against the current draft while open without writing storage or mutating form IDs, values, or the existing file. A canceled file picker keeps the current comparison; a new selection, clear or close invalidates pending reads. Comparison state is memory-only and does not survive closing the section or reloading.
 
 ## 4. Field types
 
@@ -454,7 +468,7 @@ The template's canonical `outputFilename` behavior marker is now a real user-vis
 - The default follows the form title until the user customizes the filename.
 - Export normalizes the filename again before download.
 
-## 20. Acceptance criteria for v1.0.0
+## 20. Acceptance criteria for v1.0.0 (historical)
 
 - `app.config.json` reports v1.0.0.
 - All fourteen core field types remain available.
@@ -507,7 +521,7 @@ The template's canonical `outputFilename` behavior marker is now a real user-vis
 - Generated HTML re-import reads only `script#local-form-schema[type="application/json"]` from the selected file and never executes imported HTML.
 - Re-import rejects unsupported format/version/schema data, preserves `formId`, and advances `formVersion` by one.
 - Smartphone layout remains free of horizontal page overflow with long form titles and provides at least 44px action targets for Working data actions.
-- Release assets include `assets/screenshot.png` and `assets/screenshot-en.png`, captured from the current v1.0.0 UI without transient dialogs, errors, or toasts.
+- Release assets include `assets/screenshot.png` and `assets/screenshot-en.png`, captured from the current Builder UI without transient dialogs, errors, or toasts.
 
 ## 21. Post-v1.0 candidates
 
@@ -523,7 +537,7 @@ Future work should be driven by real usage rather than delaying the stable relea
 - Optional passphrase encryption for local response data
 
 
-## v1.0.1 header contract
+## v1.0.1 header contract (historical)
 
 - The language button shows its target as `EN` in Japanese and `JA` in English, with matching localized title and accessible name: `英語に切り替え` / `Switch to Japanese`.
 - Header version is `v` plus the canonical `app.config.json` version; Help controls retain localized titles and accessible names.
@@ -539,9 +553,9 @@ Future work should be driven by real usage rather than delaying the stable relea
 - Native acceptance must verify short-height wheel/Tab reachability, resize/rotation, safe-area behavior, and a real on-screen keyboard. Source checks do not establish rendered fit or keyboard behavior.
 - Generated-form engine, export envelope, local persistence formats, and local-processing shield artwork remain unchanged.
 
-## Phone footer and Help build information
+## v1.1.0 footer and application information
 
-- Hide only the informational page footer at the existing 600px phone layout breakpoint; preserve media controls, mobile navigation, and their spacing.
-- Keep existing canonical local-processing labels and the header version unchanged.
-- Move existing build details, with their IDs, populated values, and collapsed/expanded interaction, to the final quiet section of Help. Preserve phone availability and keyboard activation without dismissing Help.
-- Generated reports/forms and their footers are unchanged.
+- Do not display a version in the header. Preserve the desktop local-processing badge placement, language switch and Help control.
+- Hide only the informational footer at the existing 600px phone breakpoint, preserving mobile navigation and work-area spacing. On desktop, keep the version and MIT notice in the footer.
+- End Help with the shared closed About disclosure. It shows the configured version, MIT License and the current artifact’s build time in UTC. The time element keeps the complete build-manifest datetime; keyboard expansion does not dismiss Help.
+- Generated forms, their storage behavior and their footers are unchanged.
