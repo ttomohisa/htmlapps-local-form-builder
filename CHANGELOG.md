@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased
+## [1.1.0]
 
-- Hide the phone informational footer and place existing build details at the end of Help, preserving keyboard access and functional controls.
-
-- Clarify Japanese and English help by removing internal layout, implementation, and audit commentary while preserving usage guidance and cautions.
+- Bring Add field into view sooner on phones, fit both localized titles without a header version, and shorten the workspace guidance.
+- Make export easier to find without changing the generated HTML, draft, response and backup behavior. Clarify that the HTML can be handed off offline and answers do not return automatically.
+- Show a field-title preview while dragging, and return keyboard focus when closing Quick Add.
+- Match Browser Kitty's shared About this app disclosure and desktop footer. Tag and package validated version bumps after merge; Pages remains a separate deployment.
 
 ## [1.0.2] - 2026-10-11
 

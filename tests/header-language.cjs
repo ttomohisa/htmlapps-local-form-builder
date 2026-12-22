@@ -29,7 +29,7 @@ function header(language) {
     assert.ok(fn, `production ${name} exists`); vm.runInContext(fn[0], context);
   }
   vm.runInContext(source.match(/      \$\('#languageButton'\)\.addEventListener\('click', \(\) => \{[\s\S]*?^      \}\);/m)[0], context);
-  for (const id of ['versionBadge', 'buildVersion']) vm.runInContext(source.match(new RegExp("      \\$\\('#" + id + "'\\)\\.textContent = [^\\n]+"))[0], context);
+  for (const id of ['footerVersion', 'buildVersion']) vm.runInContext(source.match(new RegExp("      \\$\\('#" + id + "'\\)\\.textContent = [^\\n]+"))[0], context);
   context.applyLanguage();
   return { get: id => elements.get(id), context, click: () => handlers.get('languageButton:click')() };
 }
@@ -44,9 +44,10 @@ for (const initial of ['ja', 'en']) test(`${initial}: real language handler expo
     for (const [id, label] of [['helpButton', language === 'ja' ? '使い方と注意事項' : 'How to use & notes'], ['closeHelpButton', language === 'ja' ? '閉じる' : 'Close']]) {
       assert.equal(h.get(id).attributes['aria-label'], label); assert.equal(h.get(id).title, label);
     }
-    assert.equal(h.get('versionBadge').textContent, `v${config.version}`);
-    assert.match(h.get('versionBadge').textContent, /^v\d+\.\d+\.\d+$/);
-    assert.equal(h.get('buildVersion').textContent, config.version);
+    assert.equal(h.get('versionBadge'),undefined,'version is not placed in the header');
+    assert.equal(h.get('footerVersion').textContent, `v${runtimeConfig.version}`);
+    assert.match(h.get('footerVersion').textContent, /^v\d+\.\d+\.\d+$/);
+    assert.equal(h.get('buildVersion').textContent, runtimeConfig.version);
     h.click();
   }
 });

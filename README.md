@@ -39,8 +39,8 @@ Just [open the demo](https://ttomohisa.github.io/htmlapps-local-form-builder/). 
 
 ### Use the standalone Builder
 
-1. Download `dist/index.html` from this repository or build it locally.
-2. Open the file in a current browser.
+1. Download the readable Builder HTML from [Releases](https://github.com/ttomohisa/htmlapps-local-form-builder/releases), or build `dist/index.html` locally.
+2. Open the downloaded or built file in a current browser.
 3. Design a form and choose **Export HTML**.
 4. Copy the generated form HTML to the PC, phone, or tablet where it will be used.
 
@@ -55,15 +55,21 @@ Python, Node.js, and a local web server are not required for the standard Window
 
 ## Usage
 
+On a phone, use **Form**, **Fields** and **Settings & export** at the bottom. Start with **Add field**; the picker supports keyboard navigation and Escape returns focus to its opener. Use **?** for instructions and expand **About this app** at the end for the version, MIT license and UTC build time.
+
 1. Start from a blank form or choose one of the six built-in templates.
 2. Add fields from **Add field** or the left field palette. On desktop, you can drag a field type directly to the position you want.
 3. Select a field on the canvas to edit it in place. Choice fields expose their options directly below the question.
 4. Open **Advanced settings** for helper text, placeholders, initial values, and applicable validation rules.
 5. Switch to **Preview** to try the form with real controls. Use **Check input** to run the same validation model used by exported forms. Optional radio questions have **Clear selection** to leave them unanswered; **Reset input** still restores defaults.
-6. In **Settings**, choose Normal or Continuous entry mode, edit the output filename, and export the standalone HTML.
-7. Open the generated `.html` file and save responses locally on that device.
+6. In **Settings** (**Settings & export** on a phone), choose the entry mode if needed, edit the output filename, then choose **Export HTML**.
+7. Give the generated `.html` file to anyone who needs to open it offline. Responses are stored in the browser on the device that collected them, when storage is available. They are not sent back to the author automatically.
 8. Use **Response history** to search, edit, duplicate, delete, print, export CSV, or save/restore a JSON backup.
 9. To revise an exported form later, use **Import from HTML** in the Builder. The imported HTML is not executed; only the embedded `local-form-schema` JSON is read. Imported field identifiers are treated as data when the Builder renders them.
+
+### Release downloads
+
+A version-increasing merge into main triggers release verification. After it passes, the release workflow tags the actual main commit and publishes the readable HTML, self-extracting HTML, ZIP and checksums. It does not retarget existing tags or overwrite a published release. GitHub Pages deploys separately.
 
 ### Field types
 
@@ -180,8 +186,8 @@ The GitHub Pages version requires the initial page request. For use with the net
 ## Limitations
 
 - Local Form Builder is not a cloud form service. It does not provide accounts, server-side response collection, shared dashboards, email notifications, webhooks, or automatic cloud synchronization.
-- Conditional logic and calculated fields are not included in v1.0.0.
-- Photo, signature, QR/barcode, GPS, and file-upload fields are not included in v1.0.0.
+- Conditional logic and calculated fields are not supported.
+- Photo, signature, QR/barcode, GPS, and file-upload fields are not supported.
 - Browser-managed storage can be cleared by browser settings, private-browsing behavior, or device cleanup. Use JSON backup for important response history.
 - `file://` storage behavior can differ by browser. The generated form performs a capability test instead of assuming persistence.
 - The app is not intended to store passwords, authentication secrets, payment-card data, or similar high-sensitivity credentials.
@@ -189,7 +195,7 @@ The GitHub Pages version requires the initial page request. For use with the net
 
 ## Dependencies
 
-Local Form Builder v1.0.0 has **no third-party runtime dependency**. The application and generated forms use browser APIs and the Browser Kitty single-HTML template infrastructure.
+Local Form Builder has **no third-party runtime dependency**. The application and generated forms use browser APIs and the Browser Kitty single-HTML template infrastructure.
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for repository notices.
 

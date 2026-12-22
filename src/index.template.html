@@ -34,7 +34,7 @@
     body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); }
     button, input, textarea, select { font: inherit; }
     button { touch-action: manipulation; }
-    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
       outline: 3px solid color-mix(in srgb, var(--focus) 42%, transparent);
       outline-offset: 2px;
     }
@@ -73,35 +73,14 @@
       font-size: 17px;
       line-height: 1.2;
       letter-spacing: .01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-weight: 700;
+      overflow-wrap: anywhere;
     }
-    .version-badge {
-      display: inline-flex;
-      align-items: center;
-      margin-left: 7px;
-      padding: 1px 6px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--muted);
-      background: #f0f0ed;
-      font-size: 11px;
-      font-weight: 650;
-      vertical-align: 2px;
-    }
-    .brand-meta {
-      margin: 2px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .header-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .header-actions { margin-left: auto; flex-shrink: 0; display: flex; align-items: center; gap: 4px; }
     .language-button {
-      min-width: 0;
-      padding: 5px 1px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 4px;
       border: 0;
       background: transparent;
       color: var(--muted);
@@ -126,15 +105,16 @@
       cursor: pointer;
       transition: border-color .16s ease, background .16s ease, transform .16s ease;
     }
-    .dialog-close { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 9px; background: transparent; cursor: pointer; }
+    .dialog-close { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; border: 0; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; }
+    .dialog-close:hover { background: var(--surface-hover); }
     .dialog-close svg { width: 18px; height: 18px; }
     .icon-button:hover { border-color: var(--line-strong); background: var(--surface-hover); }
     .icon-button:active { transform: translateY(1px); }
     .icon-button svg { width: 18px; height: 18px; display: block; }
     .header-icon-button {
-      width: auto;
-      height: auto;
-      padding: 5px 1px;
+      width: 44px;
+      height: 44px;
+      padding: 4px;
       border: 0;
       border-radius: 0;
       background: transparent;
@@ -153,10 +133,10 @@
     .local-badge svg { width: 15px; height: 15px; }
 
     .builder-grid { display: grid; grid-template-columns: minmax(190px, .68fr) minmax(430px, 1.65fr) minmax(280px, .95fr); gap: 14px; align-items: start; }
-    .panel { min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+    .panel { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
     .panel-head { padding: 15px 16px 13px; border-bottom: 1px solid var(--line); }
     .panel-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .panel-title { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: -.01em; }
+    .panel-title { margin: 0; font-size: 15px; font-weight: 700; }
     .panel-subtitle { margin: 4px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
     .panel-body { padding: 14px; }
     .workflow-setting { display: grid; gap: 7px; margin: 0; padding: 0; border: 0; }
@@ -168,13 +148,12 @@
 
     .palette-panel .panel-body { height: 520px; max-height: calc(100dvh - 190px); min-height: 300px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
     .field-palette { display: grid; gap: 8px; }
-    .palette-group { border: 1px solid var(--line); border-radius: 11px; overflow: clip; background: var(--surface); }
-    .palette-group + .palette-group { margin-top: 0; padding-top: 0; border-top: 1px solid var(--line); }
+    .palette-group { border-top: 1px solid var(--line); }
     .palette-group > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 42px; padding: 9px 10px; cursor: pointer; list-style: none; color: var(--text); font-size: 11px; font-weight: 800; }
     .palette-group > summary::-webkit-details-marker { display: none; }
     .palette-group > summary::after { content: ''; width: 8px; height: 8px; border-right: 1.7px solid var(--muted); border-bottom: 1.7px solid var(--muted); transform: rotate(45deg) translateY(-2px); transition: transform .15s ease; }
     .palette-group:not([open]) > summary::after { transform: rotate(-45deg) translate(-2px, 1px); }
-    .palette-group-body { display: grid; gap: 7px; padding: 0 8px 8px; }
+    .palette-group-body { display: grid; gap: 4px; padding: 0 0 8px; }
     .palette-button {
       width: 100%;
       min-height: 48px;
@@ -199,10 +178,9 @@
     .palette-label { min-width: 0; display: block; font-size: 12px; font-weight: 760; }
     .palette-note { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; font-weight: 500; }
     .palette-group-title { margin: 0; color: inherit; font: inherit; letter-spacing: .02em; }
-    .template-picker { margin-bottom: 10px; padding: 10px; border: 1px solid color-mix(in srgb, var(--brand) 18%, var(--line)); border-radius: 11px; background: var(--brand-softer); }
+    .template-picker { margin-bottom: 14px; padding: 0 0 10px; }
     .template-picker-head { display: grid; gap: 2px; margin-bottom: 8px; }
     .template-picker-title { font-size: 12px; font-weight: 800; }
-    .template-picker-note { color: var(--muted); font-size: 10px; line-height: 1.45; }
     .template-picker-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; align-items: stretch; }
     .template-picker select { min-width: 0; width: 100%; min-height: 40px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--text); padding: 7px 28px 7px 9px; }
     .template-picker .button { min-height: 40px; padding-inline: 10px; font-size: 11px; }
@@ -216,7 +194,10 @@
     .field-card { position: relative; border: 1px solid transparent; border-radius: 12px; background: transparent; transition: border-color .15s ease, background .15s ease, box-shadow .15s ease; }
     .field-card:hover { background: var(--surface-muted); }
     .field-card.is-selected { border-color: color-mix(in srgb, var(--brand) 50%, var(--line)); background: var(--brand-softer); box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 10%, transparent); }
-    .field-card.is-dragging { opacity: .42; }
+    .field-card.is-dragging { opacity: .5; }
+    .builder-drag-preview { position: fixed; inset: 0 auto auto 0; z-index: 90; pointer-events: none; display: flex; align-items: center; gap: 8px; width: max-content; max-width: 220px; padding: 6px 12px 6px 6px; border: 1px solid var(--brand); border-radius: 8px; background: var(--surface); color: var(--text); font-size: 13px; font-weight: 650; box-shadow: 0 5px 14px rgba(22,98,79,.18); }
+    .builder-drag-preview .palette-icon { flex-shrink: 0; }
+    .builder-drag-preview span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .field-card.is-drop-before::before, .field-card.is-drop-after::after {
       content: ''; position: absolute; z-index: 5; left: 6px; right: 6px; height: 3px; border-radius: 999px; background: var(--brand); pointer-events: none;
     }
@@ -299,6 +280,7 @@
     .mini-button:disabled { opacity: .28; cursor: default; }
     .mini-button svg { width: 17px; height: 17px; }
     .drag-handle { cursor: grab; }
+    .drag-handle:active, .inline-drag:active { cursor: grabbing; }
     .field-label { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 7px; font-size: 12px; font-weight: 760; overflow-wrap: anywhere; }
     .required-mark { color: var(--danger); }
     .helper { margin: 6px 0 0; color: var(--muted); font-size: 10px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -341,13 +323,13 @@
     .validation-grid .setting { margin-top: 0; }
     .setting-help { color: var(--muted); font-size: 9px; line-height: 1.5; }
 
-    .empty-state { display: grid; place-items: center; min-height: 310px; padding: 28px 18px; text-align: center; }
+    .empty-state { display: grid; place-items: center; min-height: 170px; padding: 24px 8px; text-align: center; }
     .empty-state[hidden] { display: none; }
-    .empty-icon { width: 54px; height: 54px; display: grid; place-items: center; margin: 0 auto 13px; border-radius: 15px; background: var(--brand-soft); color: var(--brand); }
-    .empty-icon svg { width: 29px; height: 29px; }
     .empty-state h3 { margin: 0; font-size: 15px; }
-    .empty-state p { max-width: 360px; margin: 7px auto 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
-    .empty-state .button { margin-top: 15px; }
+    .empty-state p { max-width: 360px; margin: 6px auto 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .empty-state .button { margin-top: 11px; min-height: 44px; }
+    #addFirstFieldButton { min-height: 44px; white-space: nowrap; }
+    #addFirstFieldButton[hidden] { display: none; }
 
     .settings-stack { display: grid; gap: 14px; }
     .settings-group { min-width: 0; }
@@ -379,8 +361,7 @@
     .default-choice-list { display: grid; gap: 7px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-muted); }
     .default-choice-list label { display: flex; align-items: center; gap: 8px; min-height: 28px; color: #4a514d; font-size: 11px; }
     .default-choice-list input { accent-color: var(--brand); }
-    .export-group { padding: 13px; border: 1px solid color-mix(in srgb, var(--brand) 18%, var(--line)); border-radius: 12px; background: var(--brand-softer); }
-    .export-group + .settings-group { padding-top: 14px; border-top: 1px solid var(--line); }
+    .export-group { min-width: 0; }
     .export-description { margin: -2px 0 8px; color: var(--muted); font-size: 10px; line-height: 1.6; }
     .filename-input-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; }
     .filename-input-row input { min-width: 0; border-radius: 9px 0 0 9px !important; }
@@ -399,9 +380,10 @@
     .danger-row { margin-top: 7px; }
 
     .button { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font-size: 11px; font-weight: 760; cursor: pointer; }
-    .button:hover { border-color: var(--line-strong); background: var(--surface-hover); }
+    .button:hover:not(:disabled) { border-color: var(--line-strong); background: var(--surface-hover); }
     .button.primary { border-color: var(--brand); background: var(--brand); color: #fff; }
-    .button.primary:hover { border-color: var(--brand-strong); background: var(--brand-strong); }
+    .button.primary:hover:not(:disabled) { border-color: var(--brand-strong); background: var(--brand-strong); }
+    .button:disabled { border-color: var(--line); background: var(--surface-muted); color: var(--muted); cursor: not-allowed; }
     .button.danger { border-color: color-mix(in srgb, var(--danger) 30%, var(--line)); color: var(--danger); }
     .button svg { width: 17px; height: 17px; }
 
@@ -409,14 +391,29 @@
     .schema-details summary { cursor: pointer; padding: 12px 14px; font-size: 11px; font-weight: 760; }
     .schema-code { max-height: 270px; margin: 0; padding: 0 14px 14px; overflow: auto; color: #46504a; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
 
-    .build-info { margin-top: 14px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.68); }
-    .build-info summary { padding: 12px 14px; cursor: pointer; font-size: 11px; font-weight: 760; }
-    .build-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; border-top: 1px solid var(--line); background: var(--line); }
-    .build-item { padding: 11px 13px; background: var(--surface); }
-    .build-item span { display: block; color: var(--muted); font-size: 9px; }
-    .build-item strong { display: block; margin-top: 3px; font-size: 11px; overflow-wrap: anywhere; }
-
-    footer { width: min(1480px, calc(100% - 32px)); margin: 0 auto; padding: 0 0 30px; color: var(--muted); font-size: 12px; text-align: left; }
+    .build-details { border:0;border-radius:0;background:transparent; margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line); }
+    .build-details>summary { display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 2px;cursor:pointer;list-style:none;font-size:14px;font-weight:650;color:var(--text); }
+    .build-details>summary::-webkit-details-marker { display:none; }
+    .build-details>summary:hover { color:var(--brand); }
+    .about-icon { width:19px;height:19px;flex:0 0 auto;color:var(--brand); }
+    .about-chevron { width:16px;height:16px;flex:0 0 auto;margin-left:auto;color:var(--muted); }
+    .build-details[open] .about-chevron { transform:rotate(180deg); }
+    .about-list { margin:0;padding:0 2px 10px; }
+    .about-row { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:baseline;gap:8px 14px;padding:11px 0; }
+    .about-row+.about-row { border-top:1px solid var(--line); }
+    .about-row dt { color:var(--muted);font-size:12px; }
+    .about-row dd { margin:0;min-width:0;overflow-wrap:anywhere;text-align:right;font-size:13px;font-weight:550; }
+    .about-row dd#buildVersion { font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums; }
+    .about-row #builtAt { font-size:12px;font-variant-numeric:tabular-nums; }
+    .license-details { border:0;border-radius:0;background:transparent; border-top:1px solid var(--line); }
+    .license-details>summary { min-height:44px;padding:12px 2px;color:var(--brand);cursor:pointer;font-size:12px;font-weight:600; }
+    .license-text, .dialog-body .license-text { margin:0 0 14px;padding:0 2px;color:var(--muted);font-family:inherit;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere; }
+    footer { width: min(1480px, calc(100% - 32px)); margin: 0 auto; padding: 0 0 30px; color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .footer-meta { display: flex; align-items: center; gap: 8px; }
+    .footer-link { display: inline-flex; align-items: center; gap: 5px; color: inherit; text-decoration: none; }
+    .footer-link:hover { text-decoration: underline; }
+    .footer-link svg { width: 15px; height: 15px; }
     .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
 
     .app-toast {
@@ -490,20 +487,22 @@
       body.has-mobile-bottom-bar { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
       .header-inner, .main, footer { width: min(100% - 20px, 1480px); }
       .header-inner { padding-inline: 0; }
-      .main { padding-top: 17px; }
-      .intro { flex-direction: column; align-items: stretch; gap: 9px; margin-bottom: 13px; }
+      .main { padding-top: 11px; }
+      .intro { flex-direction: column; align-items: stretch; gap: 2px; margin-bottom: 8px; }
       .intro p { font-size: 12px; }
-      .local-badge { padding: 7px 9px; }
+      .local-badge { align-self: flex-end; padding-block: 2px; font-size: 11px; }
       .builder-grid { display: block; }
       .app-mobile-page { display: none; }
       .app-mobile-page.is-mobile-active { display: block; }
       .panel { border-radius: 14px; }
       .canvas-panel .panel-body { padding: 10px; }
-      .canvas-panel .panel-head-row { align-items: flex-start; flex-wrap: wrap; }
+      .canvas-panel .panel-head { padding-inline: 12px; }
+      .canvas-panel .panel-head-row { align-items: center; flex-wrap: wrap; gap: 6px; }
       .canvas-mode-controls { margin-left: auto; }
       .preview-width-controls { display: none; }
-      .canvas-mode-button { min-height: 34px; padding-inline: 8px; }
-      .form-sheet { min-height: 450px; padding: 18px 14px; border-radius: 12px; }
+      .canvas-mode-button { min-height: 40px; padding-inline: 8px; }
+      .form-sheet { min-height: 260px; padding: 16px 14px; border-radius: 9px; box-shadow: none; }
+      .empty-state { min-height: 148px; padding: 16px 3px; }
       .validation-grid { grid-template-columns: 1fr; }
       .preview-action-row { align-items: stretch; flex-direction: column; }
       .preview-action-note { margin-right: 0; }
@@ -526,7 +525,6 @@
       .settings-panel .panel-body { display: block; }
       .settings-panel .settings-group + .settings-group { margin-top: 14px; padding-top: 14px; padding-left: 0; border-top: 1px solid var(--line); border-left: 0; }
       .settings-panel .settings-group:nth-child(3) { grid-column: auto; }
-      .build-grid { grid-template-columns: 1fr; }
       .app-mobile-bottom-bar {
         position: fixed;
         z-index: 55;
@@ -572,9 +570,10 @@
       .header-inner { padding-block: 8px; }
       .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
       .brand-name { font-size: 15px; }
-      .brand-meta { display: none; }
-      .header-actions { gap: 11px; }
-      .language-button, .header-icon-button { padding-block: 6px; }
+      .header-inner { gap: 8px; }
+      .brand { gap: 7px; }
+      .header-actions { gap: 2px; }
+      .about-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); }
     }
     @media (max-width: 600px) {
       .palette-panel .panel-body { height: min(500px, calc(100dvh - 210px)); max-height: none; min-height: 280px; }
@@ -585,9 +584,6 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
     @media (max-width: 600px) { body > footer { display: none; } }
-    #helpDialog .help-build { margin-top: 18px; color: var(--muted); font-size: 11px; box-shadow: none; }
-    #helpDialog .help-build summary { padding: 10px 12px; font: inherit; }
-    #helpDialog .help-build .build-item strong { font-size: 11px; font-weight: 400; }
   </style>
 </head>
 <body class="has-mobile-bottom-bar has-mobile-page-tabs">
@@ -595,10 +591,7 @@
     <div class="header-inner">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true"><img id="appBrandIcon" src="__APP_ICON_DATA_URI__" alt=""></div>
-        <div class="brand-copy">
-          <p class="brand-name"><span id="brandName">Local Form Builder</span><span class="version-badge" id="versionBadge">v1.0.2</span></p>
-          <p class="brand-meta" data-i18n="brandMeta">Build forms · Export as HTML</p>
-        </div>
+        <div class="brand-copy"><h1 class="brand-name" id="brandName">Local Form Builder</h1></div>
       </div>
       <div class="header-actions">
         <button class="language-button" id="languageButton" type="button" title="英語に切り替え" aria-label="英語に切り替え">EN</button>
@@ -612,7 +605,7 @@
   <main class="main">
     <section class="intro">
       <div class="intro-copy">
-        <p data-i18n="lead">現場点検票や受付票などのフォームをブラウザーで組み立て、単一HTMLとして書き出せます。</p>
+        <p data-i18n="lead">フォームを作り、オフライン用HTMLに保存。</p>
       </div>
       <div class="local-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z"/><path d="m9 12 2 2 4-5"/></svg>
@@ -620,18 +613,16 @@
       </div>
     </section>
 
-    <!-- APP:BEGIN Local Form Builder v1.0.2 workspace. -->
+    <!-- APP:BEGIN Local Form Builder workspace. -->
     <section class="builder-grid" aria-label="Local Form Builder workspace">
       <section class="panel palette-panel app-mobile-page" id="fieldsPage" aria-labelledby="fieldsTitle">
         <div class="panel-head">
           <h2 class="panel-title" id="fieldsTitle" data-i18n="fieldsTitle">項目を追加</h2>
-          <p class="panel-subtitle" data-i18n="fieldsBody">追加する項目を選びます。</p>
         </div>
         <div class="panel-body">
           <section class="template-picker" aria-labelledby="templatePickerTitle">
             <div class="template-picker-head">
               <strong class="template-picker-title" id="templatePickerTitle" data-i18n="templatesTitle">テンプレートから開始</strong>
-              <span class="template-picker-note" data-i18n="templatesBody">用途に近いひな形を読み込み、あとから自由に編集できます。</span>
             </div>
             <div class="template-picker-row">
               <label class="sr-only" for="templateSelect" data-i18n="templatesTitle">テンプレートから開始</label>
@@ -657,7 +648,7 @@
               <h2 class="panel-title" id="formCanvasTitle" data-i18n="formCanvasTitle">フォーム</h2>
               <p class="panel-subtitle"><span id="fieldCount">0</span> <span data-i18n="fieldCountSuffix">項目</span></p>
             </div>
-            <button class="button" id="addFirstFieldButton" type="button" aria-expanded="false" aria-controls="quickAddPanel" data-i18n="addFieldShort">項目を追加</button>
+            <button class="button primary" id="addFirstFieldButton" type="button" aria-expanded="false" aria-controls="quickAddPanel" data-i18n="addFieldShort">項目を追加</button>
             <div class="canvas-mode-controls" role="group" data-i18n-aria-label="canvasModeLabel" aria-label="表示モード">
               <button class="canvas-mode-button is-active" id="editModeButton" type="button" aria-pressed="true" data-i18n="editMode">編集</button>
               <button class="canvas-mode-button" id="previewModeButton" type="button" aria-pressed="false" data-i18n="previewMode">プレビュー</button>
@@ -687,10 +678,9 @@
             <div class="field-list" id="fieldList"></div>
             <div class="empty-state" id="emptyState">
               <div>
-                <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M12 16v4M10 18h4"/></svg></div>
                 <h3 data-i18n="emptyTitle">まだ項目がありません</h3>
-                <p data-i18n="emptyBody">項目を追加すると、ここにフォームの内容が表示されます。</p>
-                <button class="button primary" id="emptyAddButton" type="button">
+                <p data-i18n="emptyBody">項目を追加して、質問や説明を書きます。</p>
+                <button class="button" id="emptyAddButton" type="button" aria-expanded="false" aria-controls="quickAddPanel">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
                   <span data-i18n="addField">項目を追加</span>
                 </button>
@@ -711,7 +701,6 @@
       <section class="panel settings-panel app-mobile-page" id="settingsPage" aria-labelledby="settingsTitle">
         <div class="panel-head">
           <h2 class="panel-title" id="settingsTitle" data-i18n="settingsTitle">設定</h2>
-          <p class="panel-subtitle" data-i18n="settingsBody">フォーム全体と書き出しを設定します。項目はフォーム上で直接編集します。</p>
         </div>
         <div class="panel-body settings-stack">
           <section class="settings-group" aria-labelledby="formSettingsHeading">
@@ -737,6 +726,24 @@
             </fieldset>
           </section>
 
+          <section class="settings-group export-group" aria-labelledby="exportSettingsHeading">
+            <h3 id="exportSettingsHeading" data-i18n="exportSettings">HTMLを書き出す</h3>
+            <p class="export-description" data-i18n="exportDescription">HTMLを渡すと、相手もオフラインで開けます。回答は自動では戻りません。</p>
+            <label class="setting" for="outputFilename">
+              <span class="setting-label" data-i18n="outputFilenameLabel">ファイル名</span>
+              <span class="filename-input-row">
+                <input id="outputFilename" type="text" maxlength="120" autocomplete="off" value="local-form" aria-describedby="outputFilenameHelp">
+                <span class="filename-extension" aria-hidden="true">.html</span>
+              </span>
+              <span class="setting-help" id="outputFilenameHelp" data-i18n="outputFilenameHelp">拡張子は自動で付きます。</span>
+            </label>
+            <button class="button primary export-button" id="exportFormButton" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+              <span data-i18n="exportFormHtml">HTMLを書き出す</span>
+            </button>
+            <p class="export-status" id="exportStatus" aria-live="polite"></p>
+          </section>
+
           <section class="settings-group" aria-labelledby="workspaceDataHeading">
             <h3 id="workspaceDataHeading" data-i18n="workspaceData">作業データ</h3>
             <p class="export-description" data-i18n="workspaceDataBody">編集中のフォームをこの端末に自動保存します。以前書き出したフォームHTMLも再編集できます。</p>
@@ -755,24 +762,6 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h12l2 2v14H5z"/><path d="M8 4v6h8V4M8 20v-6h8v6"/></svg>
               <span id="draftStatusText" data-i18n="draftChecking">自動保存を確認しています…</span>
             </p>
-          </section>
-
-          <section class="settings-group export-group" aria-labelledby="exportSettingsHeading">
-            <h3 id="exportSettingsHeading" data-i18n="exportSettings">HTMLを書き出す</h3>
-            <p class="export-description" data-i18n="exportDescription">このフォームだけで動く単一HTMLを作成します。回答は利用可能な場合、この端末内に保存されます。</p>
-            <label class="setting" for="outputFilename">
-              <span class="setting-label" data-i18n="outputFilenameLabel">ファイル名</span>
-              <span class="filename-input-row">
-                <input id="outputFilename" type="text" maxlength="120" autocomplete="off" value="local-form" aria-describedby="outputFilenameHelp">
-                <span class="filename-extension" aria-hidden="true">.html</span>
-              </span>
-              <span class="setting-help" id="outputFilenameHelp" data-i18n="outputFilenameHelp">拡張子は自動で付きます。</span>
-            </label>
-            <button class="button primary export-button" id="exportFormButton" type="button" disabled>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
-              <span data-i18n="exportFormHtml">HTMLを書き出す</span>
-            </button>
-            <p class="export-status" id="exportStatus" aria-live="polite"></p>
           </section>
 
           <section class="settings-group legacy-field-inspector" aria-labelledby="fieldSettingsHeading" hidden>
@@ -853,7 +842,7 @@
 
   </main>
 
-  <nav class="app-mobile-bottom-bar" id="appMobileBottomBar" aria-label="Mobile navigation">
+  <nav class="app-mobile-bottom-bar" id="appMobileBottomBar" data-i18n-aria-label="mobileNavLabel" aria-label="作業画面">
     <button class="app-mobile-bottom-item is-active" type="button" data-mobile-key="form" data-mobile-page-target="formPage" aria-current="page">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span data-i18n="mobileForm">フォーム</span>
     </button>
@@ -861,11 +850,11 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg><span data-i18n="mobileFields">項目</span>
     </button>
     <button class="app-mobile-bottom-item" type="button" data-mobile-key="settings" data-mobile-page-target="settingsPage">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4"/></svg><span data-i18n="mobileSettings">設定</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4"/></svg><span data-i18n="mobileSettings">設定・保存</span>
     </button>
   </nav>
 
-  <footer><span id="footerName">Local Form Builder</span> · MIT License · <span data-i18n="footer">フォームの作成はブラウザー内で完結</span></footer>
+  <footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">—</span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-local-form-builder" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
 
   <div class="app-toast" id="appToast" role="status" aria-live="polite" aria-atomic="true" data-tone="default">
     <span class="app-toast-message" id="appToastMessage"></span>
@@ -908,7 +897,7 @@
       <button class="dialog-close" id="closeHelpButton" type="button" data-i18n-title="close" data-i18n-aria-label="close" title="閉じる" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button>
     </div>
     <div class="dialog-body">
-      <!-- APP:HELP:BEGIN Local Form Builder v1.0.2 help. -->
+      <!-- APP:HELP:BEGIN Local Form Builder help. -->
       <h3 data-i18n="helpBasicsTitle">基本操作</h3>
       <ol>
         <li data-i18n="helpStep1">「項目を追加」からクリックで末尾へ追加するか、項目をフォーム内の好きな位置へドラッグして挿入します。</li>
@@ -919,24 +908,52 @@
         <li data-i18n="helpOptionalRadio">必須でないラジオボタンは「選択を解除」で未選択に戻せます。保存中は操作を待ち、保存に失敗した場合は残っている入力内容で再試行できます。</li>
       </ol>
       <h3 data-i18n="helpMobileTitle">スマートフォン</h3>
-      <p data-i18n="helpMobileBody">画面下部の「フォーム」「項目」「設定」で作業画面を切り替えます。ドラッグ操作を使わなくてもすべての操作ができます。</p>
+      <p data-i18n="helpMobileBody">画面下の「フォーム」「項目」「設定・保存」で切り替えます。項目の追加や並べ替えにドラッグは不要です。</p>
       <h3 data-i18n="helpPrivacyTitle">プライバシー</h3>
-      <p data-i18n="helpPrivacyBody">入力したフォーム内容はこのページ内だけで処理され、このアプリから外部サーバーへ送信されません。実行時の外部通信も行いません。</p>
-      <h3 data-i18n="helpNotesTitle">このバージョンについて</h3>
+      <p data-i18n="helpPrivacyBody">フォームも回答もサーバーへ送られません。回答は保存が使える場合、回答した端末のブラウザーに残ります。ほかの端末へ移すときは、回答履歴からCSVやJSONを書き出してください。</p>
+      <h3 data-i18n="helpNotesTitle">下書きとファイル</h3>
       <ul>
         <li data-i18n="helpNoteMemory">Builderの編集中フォームは、利用可能な場合、この端末へ自動保存します。起動時に前回の続きから再開できます。</li>
         <li data-i18n="helpNoteFuture">テンプレートからフォームを作成でき、以前書き出したLocal Form BuilderのHTMLを読み込んで再編集できます。回答履歴、CSV / JSON、印刷も利用できます。</li>
       </ul>
-      <p class="dialog-note" data-i18n="helpOffline">このBuilder自体は単一HTMLとしてビルドされ、file:// から直接開いて使用できます。</p>
+      <p class="dialog-note" data-i18n="helpOffline">書き出したフォームHTMLはインターネットなしで開けます。編集用の下書きと、書き出したフォームで入力した回答は別に保存されます。</p>
+      <details class="build-details">
+        <summary>
+          <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
+          <span data-i18n="buildInfo">アプリ情報</span>
+          <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <dl class="about-list">
+          <div class="about-row"><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">—</dd></div>
+          <div class="about-row"><dt data-i18n="appLicense">ライセンス</dt><dd>MIT License</dd></div>
+          <div class="about-row"><dt data-i18n="builtAt">生成日時</dt><dd><time id="builtAt">—</time></dd></div>
+        </dl>
+        <details class="license-details">
+          <summary data-i18n="licenseTextTitle">ライセンス全文</summary>
+          <pre class="license-text" id="appLicenseText">MIT License
+
+Copyright (c) 2026 ttomohisa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+        </details>
+      </details>
       <!-- APP:HELP:END -->
-      <details class="build-info help-build">
-      <summary data-i18n="buildInfo">ビルド情報</summary>
-      <div class="build-grid">
-        <div class="build-item"><span data-i18n="appVersion">アプリバージョン</span><strong id="buildVersion">—</strong></div>
-        <div class="build-item"><span data-i18n="builtAt">生成日時</span><strong id="builtAt">—</strong></div>
-        <div class="build-item"><span data-i18n="dependencies">内包依存数</span><strong id="dependencyCount">0</strong></div>
-      </div>
-    </details>
     </div>
   </dialog>
 
@@ -1029,16 +1046,16 @@
           helpOptionalRadio: '必須でないラジオボタンは「選択を解除」で未選択に戻せます。保存中は操作を待ち、保存に失敗した場合は残っている入力内容で再試行できます。',
           helpChoiceEditing: '選択肢名は入力を確定すると反映されます。空欄や重複は元に戻り、削除時は選択数の上限・下限も調整します。有効な初期値・プレビュー回答は維持します。',
           choiceNameInvalid: '選択肢は空欄や重複にできません。元の名前に戻しました。',
-          brandMeta: 'フォーム作成・HTMLとして持ち出し', helpTitle: '使い方と注意事項', close: '閉じる',
-          lead: '現場点検票や受付票などのフォームをブラウザーで組み立て、単一HTMLとして書き出せます。', localBadge: '完全ローカル処理',
+          helpTitle: '使い方と注意事項', close: '閉じる',
+          lead: 'フォームを作り、オフライン用HTMLに保存。', localBadge: '完全ローカル処理',
           fieldsTitle: '項目を追加', fieldsBody: '追加する項目を選びます。', formCanvasTitle: 'フォーム', fieldCountSuffix: '項目', addFieldShort: '項目を追加', addField: '項目を追加', quickAddTitle: '追加する項目を選択', quickAddBody: 'クリックで末尾に追加、ドラッグで好きな位置に挿入できます。', dragAddHint: 'ドラッグして好きな位置に追加', dropFieldHere: 'ここにドロップして項目を追加',
           settingsTitle: '設定', settingsBody: 'フォーム全体と書き出しを設定します。項目はフォーム上で直接編集します。', formSettings: 'フォーム設定', formTitle: 'フォーム名', formDescription: '説明', inputMode: '入力モード', inputModeNormal: '通常', inputModeNormalHelp: '保存後に完了画面を表示し、次の回答または回答履歴へ進めます。', inputModeContinuous: '連続入力', inputModeContinuousHelp: '受付・アンケート向け。保存後にフォームへ自動で戻ります。', fieldSettings: '選択項目', inspectorEmpty: 'フォーム上の項目を選ぶと、ここで内容を編集できます。',
           fieldLabel: 'ラベル / 内容', fieldContent: '内容', fieldType: '項目の種類', advancedSettings: '詳細設定', helperText: '補足', placeholder: 'プレースホルダー', choiceOptions: '選択肢', addChoice: '選択肢を追加', defaultValue: '初期値', noDefault: '未選択', clearSelection: '選択を解除', required: '必須にする', duplicateField: '複製', deleteField: '項目を削除',
-          emptyTitle: 'まだ項目がありません', emptyBody: '項目を追加すると、ここにフォームの内容が表示されます。', editFormSettings: 'フォーム設定を編集',
-          mobileForm: 'フォーム', mobileFields: '項目', mobileSettings: '設定', schemaTitle: 'フォーム構造（開発確認）', buildInfo: 'ビルド情報', appVersion: 'アプリバージョン', builtAt: '生成日時', dependencies: '内包依存数', footer: 'フォームの作成はブラウザー内で完結',
+          emptyTitle: 'まだ項目がありません', emptyBody: '項目を追加して、質問や説明を書きます。', editFormSettings: 'フォーム設定を編集',
+          mobileForm: 'フォーム', mobileFields: '項目', mobileSettings: '設定・保存', mobileNavLabel: '作業画面', schemaTitle: 'フォーム構造（開発確認）', buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: 'ライセンス', builtAt: '生成日時', licenseTextTitle: 'ライセンス全文',
           helpBasicsTitle: '基本操作', helpStep1: '「項目を追加」からクリックで末尾へ追加するか、項目をフォーム内の好きな位置へドラッグして挿入します。', helpStep2: 'フォーム上の項目を選択すると、その場で質問文・種類・選択肢・必須設定を編集できます。初期値や入力チェックは「詳細設定」から編集します。', helpStep3: '「プレビュー」で入力チェックを確認し、「HTMLを書き出す」から独立して動くフォームHTMLを保存できます。項目の複製・並べ替え・削除Undoも利用できます。',
-          helpMobileTitle: 'スマートフォン', helpMobileBody: "画面下部の「フォーム」「項目」「設定」で作業画面を切り替えます。ドラッグ操作を使わなくてもすべての操作ができます。",
-           helpPrivacyTitle: 'プライバシー', helpPrivacyBody: '入力したフォーム内容はこのページ内だけで処理され、このアプリから外部サーバーへ送信されません。実行時の外部通信も行いません。', helpNotesTitle: 'このバージョンについて', helpNoteMemory: 'Builderの編集中フォームは、利用可能な場合、この端末へ自動保存します。起動時に前回の続きから再開できます。', helpNoteFuture: "テンプレートからフォームを作成でき、以前書き出したLocal Form BuilderのHTMLを読み込んで再編集できます。回答履歴、CSV / JSON、印刷も利用できます。",  helpOffline: 'このBuilder自体は単一HTMLとしてビルドされ、file:// から直接開いて使用できます。',
+          helpMobileTitle: 'スマートフォン', helpMobileBody: "画面下の「フォーム」「項目」「設定・保存」で切り替えます。項目の追加や並べ替えにドラッグは不要です。",
+           helpPrivacyTitle: 'プライバシー', helpPrivacyBody: 'フォームも回答もサーバーへ送られません。回答は保存が使える場合、回答した端末のブラウザーに残ります。ほかの端末へ移すときは、回答履歴からCSVやJSONを書き出してください。', helpNotesTitle: '下書きとファイル', helpNoteMemory: 'Builderの編集中フォームは、利用可能な場合、この端末へ自動保存します。起動時に前回の続きから再開できます。', helpNoteFuture: "テンプレートからフォームを作成でき、以前書き出したLocal Form BuilderのHTMLを読み込んで再編集できます。回答履歴、CSV / JSON、印刷も利用できます。",  helpOffline: '書き出したフォームHTMLはインターネットなしで開けます。編集用の下書きと、書き出したフォームで入力した回答は別に保存されます。',
           templatesTitle: 'テンプレートから開始', templatesBody: '用途に近いひな形を読み込み、あとから自由に編集できます。', templateBlank: '空のフォーム', templateEvent: 'イベント受付', templateInspection: '現場点検', templateSurvey: 'アンケート', templateChecklist: 'チェックリスト', templateInterview: 'ヒアリングシート', applyTemplate: '適用', templateReplaceTitle: 'テンプレートを適用しますか？', templateReplaceBody: '現在のフォーム内容は置き換わります。必要なら先にHTMLを書き出してください。', templateApplied: 'テンプレートを適用しました', workspaceData: '作業データ', workspaceDataBody: '編集中のフォームをこの端末に自動保存します。以前書き出したフォームHTMLも再編集できます。', importHtml: 'HTMLから読み込む', newForm: '新しいフォーム', newFormTitle: '新しいフォームを作りますか？', newFormBody: '現在の編集中フォームを空のフォームへ置き換えます。', newFormCreated: '新しいフォームを作成しました', importReplaceTitle: 'このHTMLを読み込みますか？', importReplaceBody: '現在のフォーム内容は、読み込んだフォームで置き換わります。', importInvalid: 'Local Form Builderで作成した対応HTMLを読み込めませんでした。', importTooLarge: 'HTMLファイルが大きすぎます。', importLoaded: 'HTMLからフォームを読み込みました', importVersion: 'フォーム版 {version} として編集します', draftChecking: '自動保存を確認しています…', draftSaved: '編集中のフォームをこの端末に自動保存しています', draftUnavailable: 'この環境ではBuilderの自動保存を利用できません', draftFoundTitle: '前回のフォームがあります', draftFoundBody: 'この端末に前回編集中だったフォームが残っています。', continueDraft: '続きから編集', startNew: '新しく作る', draftRestored: '前回のフォームを復元しました', paletteInputs: '入力', paletteChoices: '選択', paletteLayout: '表示',
           text: '1行テキスト', textNote: '名前・設備番号など', textarea: '複数行テキスト', textareaNote: '備考・コメントなど', email: 'メール', emailNote: 'メールアドレス', tel: '電話番号', telNote: '電話番号', number: '数値', numberNote: '数量・測定値など', date: '日付', dateNote: '日付を入力', time: '時刻', timeNote: '時刻を入力', radio: 'ラジオ選択', radioNote: '1つを一覧から選ぶ', select: 'セレクト', selectNote: '1つをリストから選ぶ', checkbox: 'チェック', checkboxNote: '確認・同意など', checkboxGroup: '複数チェック', checkboxGroupNote: '複数の選択肢を選ぶ', heading: '見出し', headingNote: 'セクションを分ける', paragraph: '説明文', paragraphNote: '案内や補足を表示', divider: '区切り', dividerNote: '内容を視覚的に分ける',
           defaultFormTitle: '無題のフォーム', defaultText: 'テキスト項目', defaultTextarea: '複数行テキスト', defaultEmail: 'メールアドレス', defaultTel: '電話番号', defaultNumber: '数値', defaultDate: '日付', defaultTime: '時刻', defaultRadio: '選択してください', defaultSelect: '選択してください', defaultCheckbox: '確認しました', defaultCheckboxGroup: '当てはまるものを選択', defaultHeading: 'セクション見出し', defaultParagraph: 'ここに説明文を入力します。', defaultOption1: '選択肢 1', defaultOption2: '選択肢 2', defaultDivider: '区切り',
@@ -1046,7 +1063,7 @@
           canvasModeLabel: '表示モード', editMode: '編集', previewMode: 'プレビュー', desktopPreview: 'PC幅で表示', mobilePreview: 'スマホ幅で表示', previewActionNote: 'ここでは回答を保存せず、入力チェックだけを確認します。', resetPreview: '入力をリセット', validatePreview: '入力を確認', previewValid: '入力内容に問題はありません。', previewErrors: '{count}件の入力を確認してください。',
           validationRules: '入力チェック', minLength: '最小文字数', maxLength: '最大文字数', minValue: '最小値', maxValue: '最大値', stepValue: '刻み幅', minDate: '開始日', maxDate: '終了日', minSelections: '最小選択数', maxSelections: '最大選択数', validationHelp: '空欄は制限なしです。値は入力確定時に整えます。',
           errorRequired: '入力してください。', errorRequiredChoice: '選択してください。', errorEmail: 'メールアドレスの形式を確認してください。', errorMinLength: '{value}文字以上で入力してください。', errorMaxLength: '{value}文字以内で入力してください。', errorNumber: '数値を入力してください。', errorMinValue: '{value}以上で入力してください。', errorMaxValue: '{value}以下で入力してください。', errorStep: '指定された刻み幅で入力してください。', errorMinDate: '{value}以降の日付を選んでください。', errorMaxDate: '{value}以前の日付を選んでください。', errorMinSelections: '{value}個以上選択してください。', errorMaxSelections: '{value}個以内で選択してください。',
-          exportSettings: 'HTMLを書き出す', exportDescription: 'このフォームだけで動く単一HTMLを作成します。回答は利用可能な場合、この端末内に保存されます。', outputFilenameLabel: 'ファイル名', outputFilenameHelp: '拡張子は自動で付きます。', exportFormHtml: 'HTMLを書き出す', exportNeedsField: '項目を1つ以上追加すると書き出せます。', exportReady: '{filename} を作成しました。',
+          exportSettings: 'HTMLを書き出す', exportDescription: 'HTMLを渡すと、相手もオフラインで開けます。回答は自動では戻りません。', outputFilenameLabel: 'ファイル名', outputFilenameHelp: '拡張子は自動で付きます。', exportFormHtml: 'HTMLを書き出す', exportNeedsField: '項目を1つ以上追加すると書き出せます。', exportReady: '{filename} を作成しました。',
           confirmTitle: '確認', confirmAction: '実行する', cancel: 'キャンセル'
         },
         en: {
@@ -1054,16 +1071,16 @@
           helpOptionalRadio: 'Use Clear selection to leave an optional radio question unanswered in Preview or the exported form. Wait while a response is saving. If saving fails, your input remains available to retry.',
           helpChoiceEditing: 'Choice names commit when you leave the input. Blank or duplicate names are restored. Deleting a choice adjusts selection limits and keeps other valid selections.',
           choiceNameInvalid: 'Choices must be non-empty and unique. The original name was restored.',
-          brandMeta: 'Build forms · Export as HTML', helpTitle: 'How to use & notes', close: 'Close',
-          lead: 'Build inspection sheets, reception forms, and other small forms in the browser, then export them as a portable single HTML file.', localBadge: 'Fully local processing',
+          helpTitle: 'How to use & notes', close: 'Close',
+          lead: 'Build a form and save it as offline HTML.', localBadge: 'Fully local processing',
           fieldsTitle: 'Add fields', fieldsBody: 'Choose a field type to add.', formCanvasTitle: 'Form', fieldCountSuffix: 'fields', addFieldShort: 'Add field', addField: 'Add field', quickAddTitle: 'Choose a field to add', quickAddBody: 'Click to append, or drag a field to insert it anywhere.', dragAddHint: 'Drag to insert anywhere', dropFieldHere: 'Drop here to add the field',
           settingsTitle: 'Settings', settingsBody: 'Configure the form and export. Edit fields directly on the form.', formSettings: 'Form settings', formTitle: 'Form title', formDescription: 'Description', inputMode: 'Entry mode', inputModeNormal: 'Normal', inputModeNormalHelp: 'After saving, show a completion screen with Next response and Response history actions.', inputModeContinuous: 'Continuous entry', inputModeContinuousHelp: 'For reception desks and surveys. Return to a fresh form automatically after saving.', fieldSettings: 'Selected field', inspectorEmpty: 'Select a field on the form to edit it here.',
           fieldLabel: 'Label / content', fieldContent: 'Content', fieldType: 'Field type', advancedSettings: 'Advanced settings', helperText: 'Helper text', placeholder: 'Placeholder', choiceOptions: 'Choices', addChoice: 'Add choice', defaultValue: 'Default value', noDefault: 'No default', clearSelection: 'Clear selection', required: 'Required', duplicateField: 'Duplicate', deleteField: 'Delete field',
-          emptyTitle: 'No fields yet', emptyBody: 'Add a field and it will appear here.', editFormSettings: 'Edit form settings',
-          mobileForm: 'Form', mobileFields: 'Fields', mobileSettings: 'Settings', schemaTitle: 'Form schema (development check)', buildInfo: 'Build information', appVersion: 'App version', builtAt: 'Built at', dependencies: 'Embedded dependencies', footer: 'Form building stays in the browser',
+          emptyTitle: 'No fields yet', emptyBody: 'Add a field to start writing your questions.', editFormSettings: 'Edit form settings',
+          mobileForm: 'Form', mobileFields: 'Fields', mobileSettings: 'Settings & export', mobileNavLabel: 'Work areas', schemaTitle: 'Form schema (development check)', buildInfo: 'About this app', appVersion: 'Version', appLicense: 'License', builtAt: 'Built at', licenseTextTitle: 'Full license text',
           helpBasicsTitle: 'Basics', helpStep1: 'Use Add field to append with a click, or drag a field into any position in the form.', helpStep2: 'Select a field on the form to edit its question text, type, choices, and Required setting in place. Default values and validation are available under Advanced settings.', helpStep3: 'Use Preview to exercise validation, then use Export HTML to save a form that runs independently. Duplicate, reorder, and deletion Undo remain available in Edit mode.',
-          helpMobileTitle: 'Smartphones', helpMobileBody: "Use Form, Fields, and Settings in the bottom bar to switch work areas. Every operation is available without drag-and-drop.",
-           helpPrivacyTitle: 'Privacy', helpPrivacyBody: 'Your form content is processed only inside this page and is not sent to an external server by this app. The app performs no runtime network requests.', helpNotesTitle: 'About this version', helpNoteMemory: 'When browser storage is available, the Builder automatically saves the form being edited on this device and can resume it on the next launch.', helpNoteFuture: "Create a form from a template, or reopen a previously exported Local Form Builder HTML to edit it. Response history, CSV / JSON, and printing are also available.",  helpOffline: 'The Builder itself is built as a single HTML file and can be opened directly with file://.',
+          helpMobileTitle: 'Smartphones', helpMobileBody: "Use Form, Fields, and Settings & export at the bottom. You can add or reorder fields without dragging.",
+           helpPrivacyTitle: 'Privacy', helpPrivacyBody: 'Forms and responses are not sent to a server. When storage is available, responses stay in the browser on the device that collected them. To move answers, export CSV or JSON from Response history.', helpNotesTitle: 'Drafts and files', helpNoteMemory: 'When browser storage is available, the Builder automatically saves the form being edited on this device and can resume it on the next launch.', helpNoteFuture: "Create a form from a template, or reopen a previously exported Local Form Builder HTML to edit it. Response history, CSV / JSON, and printing are also available.",  helpOffline: 'The exported form opens without internet access. Builder drafts and responses from an exported form are saved separately.',
           templatesTitle: 'Start from a template', templatesBody: 'Load a form close to your use case, then edit it freely.', templateBlank: 'Blank form', templateEvent: 'Event reception', templateInspection: 'Site inspection', templateSurvey: 'Survey', templateChecklist: 'Checklist', templateInterview: 'Interview sheet', applyTemplate: 'Apply', templateReplaceTitle: 'Apply this template?', templateReplaceBody: 'The current form will be replaced. Export it first if you need to keep a copy.', templateApplied: 'Template applied', workspaceData: 'Working data', workspaceDataBody: 'The Builder auto-saves the form on this device when storage is available. You can also re-import a previously exported form HTML.', importHtml: 'Import from HTML', newForm: 'New form', newFormTitle: 'Create a new form?', newFormBody: 'The form currently being edited will be replaced with a blank form.', newFormCreated: 'Created a new form', importReplaceTitle: 'Import this HTML?', importReplaceBody: 'The current form will be replaced by the form contained in this HTML.', importInvalid: 'Could not read a supported HTML exported by Local Form Builder.', importTooLarge: 'The HTML file is too large.', importLoaded: 'Imported the form from HTML', importVersion: 'Editing as form version {version}', draftChecking: 'Checking auto-save…', draftSaved: 'This form is automatically saved on this device', draftUnavailable: 'Builder auto-save is not available in this environment', draftFoundTitle: 'A previous form is available', draftFoundBody: 'A form you were editing earlier is stored on this device.', continueDraft: 'Continue editing', startNew: 'Start new', draftRestored: 'Restored the previous form', paletteInputs: 'Inputs', paletteChoices: 'Choices', paletteLayout: 'Layout',
           text: 'Single-line text', textNote: 'Names, equipment IDs, etc.', textarea: 'Multi-line text', textareaNote: 'Notes and comments', email: 'Email', emailNote: 'Email addresses', tel: 'Phone', telNote: 'Phone numbers', number: 'Number', numberNote: 'Counts and measurements', date: 'Date', dateNote: 'Enter a date', time: 'Time', timeNote: 'Enter a time', radio: 'Radio choice', radioNote: 'Choose one from a visible list', select: 'Select', selectNote: 'Choose one from a dropdown', checkbox: 'Checkbox', checkboxNote: 'Confirmation or consent', checkboxGroup: 'Checkbox group', checkboxGroupNote: 'Choose multiple options', heading: 'Heading', headingNote: 'Divide the form into sections', paragraph: 'Explanatory text', paragraphNote: 'Show guidance or notes', divider: 'Divider', dividerNote: 'Visually separate content',
           defaultFormTitle: 'Untitled form', defaultText: 'Text field', defaultTextarea: 'Multi-line text', defaultEmail: 'Email address', defaultTel: 'Phone number', defaultNumber: 'Number', defaultDate: 'Date', defaultTime: 'Time', defaultRadio: 'Choose one', defaultSelect: 'Choose one', defaultCheckbox: 'Confirmed', defaultCheckboxGroup: 'Choose all that apply', defaultHeading: 'Section heading', defaultParagraph: 'Enter explanatory text here.', defaultOption1: 'Option 1', defaultOption2: 'Option 2', defaultDivider: 'Divider',
@@ -1071,7 +1088,7 @@
           canvasModeLabel: 'View mode', editMode: 'Edit', previewMode: 'Preview', desktopPreview: 'Desktop preview width', mobilePreview: 'Mobile preview width', previewActionNote: 'Preview checks validation only; responses are not saved here.', resetPreview: 'Reset input', validatePreview: 'Check input', previewValid: 'The input passes validation.', previewErrors: 'Check {count} field(s).',
           validationRules: 'Validation', minLength: 'Minimum length', maxLength: 'Maximum length', minValue: 'Minimum value', maxValue: 'Maximum value', stepValue: 'Step', minDate: 'Earliest date', maxDate: 'Latest date', minSelections: 'Minimum selections', maxSelections: 'Maximum selections', validationHelp: 'Leave blank for no limit. Values are normalized when editing is committed.',
           errorRequired: 'Enter a value.', errorRequiredChoice: 'Select an option.', errorEmail: 'Enter a valid email address.', errorMinLength: 'Enter at least {value} characters.', errorMaxLength: 'Enter no more than {value} characters.', errorNumber: 'Enter a number.', errorMinValue: 'Enter {value} or greater.', errorMaxValue: 'Enter {value} or less.', errorStep: 'Enter a value matching the configured step.', errorMinDate: 'Choose {value} or later.', errorMaxDate: 'Choose {value} or earlier.', errorMinSelections: 'Select at least {value}.', errorMaxSelections: 'Select no more than {value}.',
-          exportSettings: 'Export HTML', exportDescription: 'Create one standalone HTML file for this form. Responses stay on the device and can be exported as CSV or backed up and restored as JSON.', outputFilenameLabel: 'Filename', outputFilenameHelp: 'The .html extension is added automatically.', exportFormHtml: 'Export HTML', exportNeedsField: 'Add at least one field before exporting.', exportReady: 'Created {filename}.',
+          exportSettings: 'Export HTML', exportDescription: 'Share the HTML for offline use. Responses are not sent back automatically.', outputFilenameLabel: 'Filename', outputFilenameHelp: 'The .html extension is added automatically.', exportFormHtml: 'Export HTML', exportNeedsField: 'Add at least one field before exporting.', exportReady: 'Created {filename}.',
           confirmTitle: 'Confirm', confirmAction: 'Continue', cancel: 'Cancel'
         }
       };
@@ -1335,6 +1352,7 @@
         if (!panel) return;
         panel.hidden = !open;
         $('#addFirstFieldButton').setAttribute('aria-expanded', String(open));
+        $('#emptyAddButton').setAttribute('aria-expanded', String(open));
         if (open) requestAnimationFrame(() => panel.querySelector('[data-quick-add-type]')?.focus({preventScroll:true}));
       }
 
@@ -1773,10 +1791,22 @@
         clearDropIndicators();
         if (!state.form.fields.length && state.canvasMode === 'edit') $('#fieldList').hidden = true;
       }
+      function setFieldDragImage(event, type, label) {
+        const transfer = event.dataTransfer;
+        if (typeof transfer?.setDragImage !== 'function') return;
+        const image = document.createElement('div');
+        image.className = 'builder-drag-preview';
+        image.setAttribute('aria-hidden', 'true');
+        image.innerHTML = '<span class="palette-icon">' + iconForType(type) + '</span><span>' + escapeHtml(label) + '</span>';
+        document.body.append(image);
+        try { transfer.setDragImage(image, 18, 20); } catch {}
+        requestAnimationFrame(() => image.remove());
+      }
       function beginNewFieldDrag(event, type, source) {
         if (state.canvasMode !== 'edit' || !fieldTypes.includes(type) || !event.dataTransfer) { event.preventDefault(); return; }
         state.draggedId = null;
         state.draggedNewType = type;
+        setFieldDragImage(event, type, t(type));
         source.classList.add('is-drag-source');
         if (!state.form.fields.length) { const list=$('#fieldList'); list.hidden=false; list.dataset.dropLabel=t('dropFieldHere'); list.classList.add('is-drop-empty'); }
         event.dataTransfer.effectAllowed = 'copy';
@@ -2426,7 +2456,6 @@
         $('#languageButton').title = language === 'ja' ? '英語に切り替え' : 'Switch to Japanese';
         document.title = language === 'ja' ? APP_CONFIG.nameJa : APP_CONFIG.name;
         $('#brandName').textContent = language === 'ja' ? APP_CONFIG.nameJa : APP_CONFIG.name;
-        $('#footerName').textContent = language === 'ja' ? APP_CONFIG.nameJa : APP_CONFIG.name;
         renderAll();
         setDraftStatus(draftStatusState);
       }
@@ -2449,12 +2478,21 @@
         if (button) beginNewFieldDrag(event, button.dataset.addType, button);
       });
       $('#fieldPalette').addEventListener('dragend', finishBuilderDrag);
-      function openFieldPalette() {
-        setQuickAddOpen($('#quickAddPanel').hidden);
+      function openFieldPalette(event) {
+        const panel = $('#quickAddPanel');
+        if (panel.hidden) {
+          panel.opener = event?.currentTarget || document.activeElement;
+          setQuickAddOpen(true);
+        } else closeQuickAddAndRestoreFocus();
       }
       $('#addFirstFieldButton').addEventListener('click', openFieldPalette);
       $('#emptyAddButton').addEventListener('click', openFieldPalette);
-      $('#closeQuickAddButton').addEventListener('click', () => setQuickAddOpen(false));
+      $('#closeQuickAddButton').addEventListener('click', closeQuickAddAndRestoreFocus);
+      function closeQuickAddAndRestoreFocus() {
+        const panel = $('#quickAddPanel'), opener = panel.opener;
+        setQuickAddOpen(false);
+        if (opener?.isConnected && !opener.hidden) opener.focus({ preventScroll: true });
+      }
       $('#quickAddMenu').addEventListener('click', event => {
         const button = event.target.closest('[data-quick-add-type]');
         if (!button) return;
@@ -2577,6 +2615,8 @@
         if (!handle || !card || !event.dataTransfer) { event.preventDefault(); return; }
         state.draggedNewType = null;
         state.draggedId = card.dataset.fieldId;
+        const field = fieldById(state.draggedId);
+        if (field) setFieldDragImage(event, field.type, field.label || t(field.type));
         card.classList.add('is-dragging');
         event.dataTransfer.effectAllowed = 'move';
         event.dataTransfer.setData('text/plain', `move:${state.draggedId}`);
@@ -2703,7 +2743,7 @@
       $('#duplicateSelectedButton').addEventListener('click', () => { if (state.selectedId) duplicateField(state.selectedId); });
       $('#deleteSelectedButton').addEventListener('click', () => { if (state.selectedId) deleteField(state.selectedId); });
 
-      document.addEventListener('keydown', event => { if (event.key === 'Escape' && !$('#quickAddPanel').hidden) setQuickAddOpen(false); });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && !$('#quickAddPanel').hidden && !document.querySelector?.('dialog:modal')) closeQuickAddAndRestoreFocus(); });
 
       $('#languageButton').addEventListener('click', () => {
         const previousLanguage = language;
@@ -2723,10 +2763,13 @@
 
       if (!state.form.title) state.form.title = t('defaultFormTitle');
       syncProspectiveOutputFilename(true);
-      $('#versionBadge').textContent = `v${APP_CONFIG.version}`;
+      $('#footerVersion').textContent = `v${APP_CONFIG.version}`;
       $('#buildVersion').textContent = APP_CONFIG.version;
-      $('#builtAt').textContent = BUILD_MANIFEST.generatedAtUtc || '—';
-      $('#dependencyCount').textContent = String(BUILD_MANIFEST.dependencies?.length || 0);
+      const builtAt = BUILD_MANIFEST.generatedAtUtc;
+      if (builtAt) {
+        $('#builtAt').dateTime = builtAt;
+        $('#builtAt').textContent = builtAt.slice(0, 16).replace('T', ' ') + ' UTC';
+      }
       applyLanguage();
       initDraftWorkflow();
     })();
