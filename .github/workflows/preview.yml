@@ -63,6 +63,16 @@ jobs:
         $env:FORM_QA_PROFILE = '[[1360,"ja"],[320,"en"],[390,"ja"]]'
         node scripts/form-workflow.browser.cjs dist/index.self-extract.html
         if ($LASTEXITCODE -ne 0) { throw "Self-extract HTML form workflow failed." }
+    - name: Compare actual exported form versions offline in Chromium
+      shell: pwsh
+      env:
+        NODE_PATH: ${{ runner.temp }}/mobile-layout-tests/node_modules
+      run: |
+        node scripts/form-distribution-diff.browser.cjs dist/index.html
+        if ($LASTEXITCODE -ne 0) { throw "Readable HTML form comparison workflow failed." }
+        $env:FORM_COMPARE_PROFILE = '[[1360,"ja"],[320,"en"]]'
+        node scripts/form-distribution-diff.browser.cjs dist/index.self-extract.html
+        if ($LASTEXITCODE -ne 0) { throw "Self-extract HTML form comparison workflow failed." }
     - name: Upload phone layout screenshots
       if: always()
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

@@ -369,6 +369,24 @@
     .export-button { width: 100%; margin-top: 10px; }
     .export-button svg { width: 17px; height: 17px; }
     .export-status { min-height: 1.45em; margin: 7px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45; overflow-wrap: anywhere; }
+    .form-compare { border-top: 1px solid var(--line); margin-top: 12px; }
+    .form-compare > summary { min-height: 44px; padding: 12px 2px; cursor: pointer; color: var(--brand); font-size: 12px; font-weight: 700; }
+    .compare-help, .compare-filename, .compare-status { margin: 0 0 8px; color: var(--muted); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+    .compare-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .compare-controls .button { min-height: 44px; }
+    .compare-controls .button[hidden] { display: none; }
+    .compare-filename:empty, .compare-status:empty { margin: 0; }
+    .compare-status { font-weight: 650; color: var(--text); }
+    .compare-results section + section { margin-top: 10px; }
+    .compare-results h4 { margin: 0 0 4px; font-size: 12px; }
+    .compare-results ul { margin: 0; padding-inline-start: 17px; font-size: 12px; overflow-wrap: anywhere; }
+    .compare-results li + li { margin-top: 6px; }
+    .compare-field { color: var(--text); }
+    .compare-field > ul { margin-top: 3px; }
+    .compare-property { color: var(--muted); }
+    .compare-property > span { display: block; }
+    .compare-meaning { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .compare-meaning b { color: var(--text); }
     .workspace-data-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
     .workspace-data-actions .button { min-width: 0; overflow-wrap: anywhere; }
     .draft-status { display: flex; align-items: flex-start; gap: 7px; margin: 9px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
@@ -742,6 +760,18 @@
               <span data-i18n="exportFormHtml">HTMLを書き出す</span>
             </button>
             <p class="export-status" id="exportStatus" aria-live="polite"></p>
+            <details class="form-compare" id="compareFormDetails" data-compare-state="idle">
+              <summary data-i18n="compareHeading">配布済みフォームとの差分</summary>
+              <p class="compare-help" id="compareHelp" data-i18n="compareHelp">同じフォームの、以前書き出したHTMLを選びます。下書きを置き換えたり、回答を読み込んだりしません。</p>
+              <div class="compare-controls">
+                <button class="button" id="compareHtmlButton" type="button" aria-describedby="compareHelp" data-i18n="comparePick">比較するHTMLを選ぶ</button>
+                <button class="button" id="clearComparisonButton" type="button" data-i18n="compareClear" hidden>比較をクリア</button>
+              </div>
+              <input id="compareHtmlInput" type="file" accept=".html,.htm,text/html" hidden>
+              <p class="compare-filename" id="compareFilename"></p>
+              <p class="compare-status" id="compareStatus" role="status" aria-atomic="true"></p>
+              <div class="compare-results" id="compareResults"></div>
+            </details>
           </section>
 
           <section class="settings-group" aria-labelledby="workspaceDataHeading">
@@ -916,6 +946,7 @@
         <li data-i18n="helpNoteMemory">Builderの編集中フォームは、利用可能な場合、この端末へ自動保存します。起動時に前回の続きから再開できます。</li>
         <li data-i18n="helpNoteFuture">テンプレートからフォームを作成でき、以前書き出したLocal Form BuilderのHTMLを読み込んで再編集できます。回答履歴、CSV / JSON、印刷も利用できます。</li>
       </ul>
+      <p data-i18n="compareHelpDetail">書き出し欄の「配布済みフォームとの差分」で、同じフォームの以前のHTMLを選ぶと、現在の下書きとの変更を確認できます。比較するのはフォームの設定だけです。配布したファイル・下書き・回答は変更しません。</p>
       <p class="dialog-note" data-i18n="helpOffline">書き出したフォームHTMLはインターネットなしで開けます。編集用の下書きと、書き出したフォームで入力した回答は別に保存されます。</p>
       <details class="build-details">
         <summary>
@@ -1063,6 +1094,10 @@ SOFTWARE.</pre>
           canvasModeLabel: '表示モード', editMode: '編集', previewMode: 'プレビュー', desktopPreview: 'PC幅で表示', mobilePreview: 'スマホ幅で表示', previewActionNote: 'ここでは回答を保存せず、入力チェックだけを確認します。', resetPreview: '入力をリセット', validatePreview: '入力を確認', previewValid: '入力内容に問題はありません。', previewErrors: '{count}件の入力を確認してください。',
           validationRules: '入力チェック', minLength: '最小文字数', maxLength: '最大文字数', minValue: '最小値', maxValue: '最大値', stepValue: '刻み幅', minDate: '開始日', maxDate: '終了日', minSelections: '最小選択数', maxSelections: '最大選択数', validationHelp: '空欄は制限なしです。値は入力確定時に整えます。',
           errorRequired: '入力してください。', errorRequiredChoice: '選択してください。', errorEmail: 'メールアドレスの形式を確認してください。', errorMinLength: '{value}文字以上で入力してください。', errorMaxLength: '{value}文字以内で入力してください。', errorNumber: '数値を入力してください。', errorMinValue: '{value}以上で入力してください。', errorMaxValue: '{value}以下で入力してください。', errorStep: '指定された刻み幅で入力してください。', errorMinDate: '{value}以降の日付を選んでください。', errorMaxDate: '{value}以前の日付を選んでください。', errorMinSelections: '{value}個以上選択してください。', errorMaxSelections: '{value}個以内で選択してください。',
+          compareHeading: '配布済みフォームとの差分', compareHelp: '同じフォームの、以前書き出したHTMLを選びます。下書きを置き換えたり、回答を読み込んだりしません。', comparePick: '比較するHTMLを選ぶ', compareClear: '比較をクリア',
+          compareHelpDetail: '書き出し欄の「配布済みフォームとの差分」で、同じフォームの以前のHTMLを選ぶと、現在の下書きとの変更を確認できます。比較するのはフォームの設定だけです。配布したファイル・下書き・回答は変更しません。',
+          compareLoading: 'HTMLを読み込んでいます…', compareUnchanged: 'フォームの設定に差分はありません。', compareChanged: '変更点：配布済みHTML → 現在のフォーム', compareWrongForm: '別のフォームです。現在のフォームから以前書き出したHTMLを選んでください。', compareInvalid: 'フォームの設定を読み取れません。同じフォームから書き出したHTMLを選んでください。', compareUnsupported: 'この形式のフォームは比較できません。対応するLocal Form BuilderのHTMLを選んでください。', compareTooLarge: '10 MiB以下のHTMLを選んでください。', compareTooManyFields: '比較できるのは500項目以下のフォームです。', compareReadError: 'ファイルを読み込めませんでした。もう一度選んでください。',
+          compareFile: '選択したHTML: {name}', compareFormGroup: 'フォーム全体', compareAddedGroup: '追加した項目（{count}）', compareRemovedGroup: '削除した項目（{count}）', compareEditedGroup: '変更した項目（{count}）', compareBefore: '配布済み', compareAfter: '現在', compareNone: 'なし', compareOn: 'あり', compareOff: 'なし', compareRequired: '必須', compareOptional: '任意', compareFieldOrder: '共通項目の順序', compareOptionsAdded: '追加した選択肢', compareOptionsRemoved: '削除した選択肢', compareOptionsOrder: '共通の選択肢の順序', compareLong: '…（一部省略）',
           exportSettings: 'HTMLを書き出す', exportDescription: 'HTMLを渡すと、相手もオフラインで開けます。回答は自動では戻りません。', outputFilenameLabel: 'ファイル名', outputFilenameHelp: '拡張子は自動で付きます。', exportFormHtml: 'HTMLを書き出す', exportNeedsField: '項目を1つ以上追加すると書き出せます。', exportReady: '{filename} を作成しました。',
           confirmTitle: '確認', confirmAction: '実行する', cancel: 'キャンセル'
         },
@@ -1088,6 +1123,10 @@ SOFTWARE.</pre>
           canvasModeLabel: 'View mode', editMode: 'Edit', previewMode: 'Preview', desktopPreview: 'Desktop preview width', mobilePreview: 'Mobile preview width', previewActionNote: 'Preview checks validation only; responses are not saved here.', resetPreview: 'Reset input', validatePreview: 'Check input', previewValid: 'The input passes validation.', previewErrors: 'Check {count} field(s).',
           validationRules: 'Validation', minLength: 'Minimum length', maxLength: 'Maximum length', minValue: 'Minimum value', maxValue: 'Maximum value', stepValue: 'Step', minDate: 'Earliest date', maxDate: 'Latest date', minSelections: 'Minimum selections', maxSelections: 'Maximum selections', validationHelp: 'Leave blank for no limit. Values are normalized when editing is committed.',
           errorRequired: 'Enter a value.', errorRequiredChoice: 'Select an option.', errorEmail: 'Enter a valid email address.', errorMinLength: 'Enter at least {value} characters.', errorMaxLength: 'Enter no more than {value} characters.', errorNumber: 'Enter a number.', errorMinValue: 'Enter {value} or greater.', errorMaxValue: 'Enter {value} or less.', errorStep: 'Enter a value matching the configured step.', errorMinDate: 'Choose {value} or later.', errorMaxDate: 'Choose {value} or earlier.', errorMinSelections: 'Select at least {value}.', errorMaxSelections: 'Select no more than {value}.',
+          compareHeading: 'Compare with a distributed form', compareHelp: 'Choose an HTML file exported from this same form. This won’t replace the draft or read responses.', comparePick: 'Choose HTML to compare', compareClear: 'Clear comparison',
+          compareHelpDetail: 'In the export section, open Compare with a distributed form and choose an earlier HTML from the same form to review changes in your draft. The comparison reads form settings only. It does not change the distributed copy, draft, or responses.',
+          compareLoading: 'Reading the HTML…', compareUnchanged: 'No differences in the form settings.', compareChanged: 'Changes: distributed HTML → current form', compareWrongForm: 'This is a different form. Choose HTML previously exported from your current form.', compareInvalid: 'Couldn’t read the form settings. Choose HTML exported from the same form.', compareUnsupported: 'This form format isn’t supported for comparison. Choose a compatible Local Form Builder HTML file.', compareTooLarge: 'Choose an HTML file no larger than 10 MiB.', compareTooManyFields: 'Comparison supports forms with up to 500 fields.', compareReadError: 'Couldn’t read the file. Choose it again.',
+          compareFile: 'Selected HTML: {name}', compareFormGroup: 'Form settings', compareAddedGroup: 'Added fields ({count})', compareRemovedGroup: 'Removed fields ({count})', compareEditedGroup: 'Changed fields ({count})', compareBefore: 'Distributed', compareAfter: 'Current', compareNone: 'None', compareOn: 'On', compareOff: 'Off', compareRequired: 'Required', compareOptional: 'Optional', compareFieldOrder: 'Order of fields in both versions', compareOptionsAdded: 'Added choices', compareOptionsRemoved: 'Removed choices', compareOptionsOrder: 'Order of choices in both versions', compareLong: '… (shortened)',
           exportSettings: 'Export HTML', exportDescription: 'Share the HTML for offline use. Responses are not sent back automatically.', outputFilenameLabel: 'Filename', outputFilenameHelp: 'The .html extension is added automatically.', exportFormHtml: 'Export HTML', exportNeedsField: 'Add at least one field before exporting.', exportReady: 'Created {filename}.',
           confirmTitle: 'Confirm', confirmAction: 'Continue', cancel: 'Cancel'
         }
@@ -1668,6 +1707,7 @@ SOFTWARE.</pre>
       function renderSchema() {
         $('#schemaPreview').textContent = JSON.stringify(state.form, null, 2);
         scheduleBuilderAutosave();
+        queueFormComparison();
       }
       function renderAll() { renderPalette(); renderQuickAddMenu(); renderCanvas(); renderInspector(); }
 
@@ -2155,14 +2195,237 @@ SOFTWARE.</pre>
         saveBuilderDraftNow();
         AppToast.show({ message: t('newFormCreated'), duration: 2200 });
       }
-      function parseGeneratedFormHtml(text) {
-        const doc = new DOMParser().parseFromString(String(text), 'text/html');
-        const node = doc.querySelector('script#local-form-schema[type="application/json"]');
-        if (!node) throw new Error('schema not found');
-        const pkg = JSON.parse(node.textContent || 'null');
-        if (!pkg || pkg.format !== 'browser-kitty-local-form' || pkg.formatVersion !== 1 || !pkg.form) throw new Error('unsupported package');
-        return sanitizeLoadedForm(pkg.form, { incrementVersion: true });
+      function parseGeneratedFormHtml(text, { compare = false } = {}) {
+        // Parse in inert template contents. Never attach parsed nodes to the document.
+        const template = document.createElement('template');
+        template.innerHTML = String(text);
+        const nodes = template.content.querySelectorAll('script#local-form-schema[type="application/json"]');
+        if (nodes.length !== 1) throw new Error('invalid schema block');
+        const pkg = JSON.parse(nodes[0].textContent || 'null');
+        if (!pkg || pkg.format !== 'browser-kitty-local-form' || !pkg.form) throw new Error('invalid form package');
+        if (pkg.formatVersion !== 1 || pkg.form.schemaVersion !== 1) throw new Error('unsupported form format');
+        const source = pkg.form;
+        if (compare) {
+          // Import can repair IDs; a comparison cannot infer missing identities.
+          if (!Array.isArray(source.fields)) throw new Error('invalid fields');
+          if (source.fields.length > 500) throw new Error('too many comparison fields');
+          const ids = new Set();
+          for (const field of source.fields) {
+            const id = typeof field?.id === 'string' ? field.id.trim() : '';
+            if (!id || ids.has(id)) throw new Error('invalid stable field ID');
+            ids.add(id);
+          }
+        }
+        return sanitizeLoadedForm(source, { incrementVersion: !compare });
       }
+      const FORM_COMPARE_FIELD_KEYS = [
+        ['type', 'fieldType', 'type'],
+        ['label', 'fieldLabel', 'text'],
+        ['helper', 'helperText', 'text'],
+        ['placeholder', 'placeholder', 'text'],
+        ['required', 'required', 'required'],
+        ['defaultValue', 'defaultValue', 'boolean'],
+        ['minLength', 'minLength', 'text'],
+        ['maxLength', 'maxLength', 'text'],
+        ['min', 'minValue', 'text'],
+        ['max', 'maxValue', 'text'],
+        ['step', 'stepValue', 'text'],
+        ['minDate', 'minDate', 'text'],
+        ['maxDate', 'maxDate', 'text'],
+        ['minSelections', 'minSelections', 'text'],
+        ['maxSelections', 'maxSelections', 'text']
+      ];
+      function canonicalCompareValue(field, key) {
+        if (key === 'label' && field.type === 'divider') return null;
+        if (key === 'required') return field.required === true;
+        if (key === 'defaultValue' && Array.isArray(field.defaultValue)) {
+          // Multi-select defaults represent a set, not the order they were clicked.
+          return [...new Set(field.defaultValue)].sort();
+        }
+        return field[key] ?? null;
+      }
+      function optionDelta(left, right) {
+        const remaining = new Map();
+        for (const item of right) remaining.set(item, (remaining.get(item) || 0) + 1);
+        const onlyLeft = [], shared = [];
+        for (const item of left) {
+          const count = remaining.get(item) || 0;
+          if (count) {
+            remaining.set(item, count - 1);
+            shared.push(item);
+          } else onlyLeft.push(item);
+        }
+        return { onlyLeft, shared };
+      }
+      function compareFormSchemas(before, current) {
+        if (before.formId !== current.formId) return null;
+        const form = [], added = [], removed = [], changed = [];
+        const priorFields = before.fields.map((field, index) => ({ field, position: index + 1 }));
+        const nextFields = current.fields.map((field, index) => ({ field, position: index + 1 }));
+        const oldById = new Map(priorFields.map(entry => [entry.field.id, entry]));
+        const newById = new Map(nextFields.map(entry => [entry.field.id, entry]));
+        for (const [key, label, kind] of [['title', 'formTitle', 'text'], ['description', 'formDescription', 'text'], ['inputMode', 'inputMode', 'mode']]) {
+          if (before[key] !== current[key]) form.push({ label, kind, before: before[key], after: current[key] });
+        }
+        const orderBefore = priorFields.filter(entry => newById.has(entry.field.id));
+        const orderAfter = nextFields.filter(entry => oldById.has(entry.field.id));
+        if (orderBefore.some((entry, index) => entry.field.id !== orderAfter[index].field.id)) {
+          form.push({ label: 'compareFieldOrder', kind: 'field-order', before: orderBefore, after: orderAfter });
+        }
+        for (const entry of priorFields) if (!newById.has(entry.field.id)) removed.push(entry);
+        for (const entry of nextFields) {
+          const field = entry.field, prior = oldById.get(field.id)?.field;
+          if (!prior) { added.push(entry); continue; }
+          const properties = [];
+          for (const [key, label, kind] of FORM_COMPARE_FIELD_KEYS) {
+            const oldValue = canonicalCompareValue(prior, key), newValue = canonicalCompareValue(field, key);
+            if (JSON.stringify(oldValue) !== JSON.stringify(newValue)) {
+              // No field type or contents reach the renderer as HTML.
+              properties.push({ label, kind, before: oldValue, after: newValue });
+            }
+          }
+          const oldOptions = prior.options || [], newOptions = field.options || [];
+          const priorOptions = optionDelta(oldOptions, newOptions);
+          const nextOptions = optionDelta(newOptions, oldOptions);
+          if (priorOptions.onlyLeft.length) properties.push({ label: 'compareOptionsRemoved', kind: 'text', before: priorOptions.onlyLeft, after: null });
+          if (nextOptions.onlyLeft.length) properties.push({ label: 'compareOptionsAdded', kind: 'text', before: null, after: nextOptions.onlyLeft });
+          if (priorOptions.shared.some((option, index) => nextOptions.shared[index] !== option)) {
+            properties.push({ label: 'compareOptionsOrder', kind: 'text', before: priorOptions.shared, after: nextOptions.shared });
+          }
+          if (properties.length) changed.push({ ...entry, properties });
+        }
+        return { form, added, removed, changed };
+      }
+
+      const formComparison = { request: 0, frame: 0, before: null, fileName: '', phase: 'idle' };
+      const compareStatusKeys = {
+        idle: '', loading: 'compareLoading', unchanged: 'compareUnchanged', changed: 'compareChanged',
+        'different-form': 'compareWrongForm', invalid: 'compareInvalid', unsupported: 'compareUnsupported',
+        'too-large': 'compareTooLarge', 'too-many-fields': 'compareTooManyFields', 'read-error': 'compareReadError'
+      };
+      function compareElement(tag, text, className) {
+        const element = document.createElement(tag);
+        if (text != null) element.textContent = text;
+        if (className) element.className = className;
+        return element;
+      }
+      function compareDisplayText(value) {
+        const text = String(value);
+        return text.length <= 180 ? text : text.slice(0, 180) + t('compareLong');
+      }
+      function compareFieldName(entry) {
+        const { field, position } = entry;
+        const name = field.type === 'divider' ? t(field.type) : (field.label || t(field.type));
+        return new Intl.NumberFormat(language).format(position) + '. ' + compareDisplayText(name);
+      }
+      function formatCompareValue(value, kind) {
+        if (value == null || value === '') return t('compareNone');
+        if (kind === 'field-order') return value.map(compareFieldName).join(' · ');
+        if (kind === 'required') return t(value ? 'compareRequired' : 'compareOptional');
+        if (kind === 'mode') return t(value === 'continuous' ? 'inputModeContinuous' : 'inputModeNormal');
+        if (kind === 'type') return t(value);
+        if (Array.isArray(value)) return value.length ? value.map(compareDisplayText).join(' · ') : t('compareNone');
+        if (typeof value === 'boolean') return t(value ? 'compareOn' : 'compareOff');
+        return compareDisplayText(value);
+      }
+      function comparePropertyRow(property) {
+        const item = compareElement('li', null, 'compare-property');
+        item.append(compareElement('strong', t(property.label)));
+        for (const [side, label] of [['before', 'compareBefore'], ['after', 'compareAfter']]) {
+          const row = compareElement('span', null, 'compare-meaning');
+          row.append(compareElement('b', t(label) + ': '), document.createTextNode(formatCompareValue(property[side], property.kind)));
+          item.append(row);
+        }
+        return item;
+      }
+      function compareResultGroup(key, label, items, render) {
+        const section = compareElement('section');
+        section.dataset.compareGroup = key;
+        section.append(compareElement('h4', formatMessage(t(label), { count: new Intl.NumberFormat(language).format(items.length) })));
+        const list = compareElement('ul');
+        for (const item of items) list.append(render(item));
+        section.append(list);
+        return section;
+      }
+      function renderFormComparison() {
+        const root = $('#compareFormDetails');
+        const results = $('#compareResults'), status = $('#compareStatus'), filename = $('#compareFilename');
+        const difference = formComparison.before ? compareFormSchemas(formComparison.before, state.form) : null;
+        const hasChanges = difference && Object.values(difference).some(items => items.length);
+        const phase = formComparison.before ? (difference ? (hasChanges ? 'changed' : 'unchanged') : 'different-form') : formComparison.phase;
+        root.dataset.compareState = phase;
+        const statusText = compareStatusKeys[phase] ? t(compareStatusKeys[phase]) : '';
+        if (status.textContent !== statusText) status.textContent = statusText;
+        filename.textContent = formComparison.fileName ? t('compareFile').replace('{name}', () => compareDisplayText(formComparison.fileName)) : '';
+        $('#clearComparisonButton').hidden = phase === 'idle';
+        const groups = [];
+        if (hasChanges) {
+          if (difference.form.length) groups.push(compareResultGroup('form', 'compareFormGroup', difference.form, comparePropertyRow));
+          for (const [key, label] of [['added', 'compareAddedGroup'], ['removed', 'compareRemovedGroup']]) {
+            if (difference[key].length) groups.push(compareResultGroup(key, label, difference[key], entry =>
+              compareElement('li', compareFieldName(entry) + ' (' + t(entry.field.type) + ')')));
+          }
+          if (difference.changed.length) groups.push(compareResultGroup('changed', 'compareEditedGroup', difference.changed, entry => {
+            const item = compareElement('li', null, 'compare-field');
+            item.append(compareElement('strong', compareFieldName(entry)));
+            const properties = compareElement('ul');
+            for (const property of entry.properties) properties.append(comparePropertyRow(property));
+            item.append(properties);
+            return item;
+          }));
+        }
+        results.replaceChildren(...groups);
+      }
+      function queueFormComparison() {
+        const root = $('#compareFormDetails');
+        if (!root?.open || formComparison.phase === 'idle' || formComparison.frame) return;
+        formComparison.frame = requestAnimationFrame(() => {
+          formComparison.frame = 0;
+          if (root.open) renderFormComparison();
+        });
+      }
+      function clearFormComparison() {
+        formComparison.request += 1;
+        if (formComparison.frame) cancelAnimationFrame(formComparison.frame);
+        Object.assign(formComparison, { frame: 0, before: null, fileName: '', phase: 'idle' });
+        $('#compareHtmlInput').value = '';
+        renderFormComparison();
+      }
+      async function compareGeneratedHtmlFile(file) {
+        const root = $('#compareFormDetails');
+        if (!file || !root.open) return;
+        const request = ++formComparison.request;
+        Object.assign(formComparison, { before: null, fileName: file.name || '', phase: 'loading' });
+        if (file.size > 10 * 1024 * 1024) {
+          formComparison.phase = 'too-large';
+          renderFormComparison();
+          return;
+        }
+        renderFormComparison();
+        let text;
+        try { text = await file.text(); }
+        catch {
+          if (request !== formComparison.request || !root.open) return;
+          formComparison.phase = 'read-error';
+          renderFormComparison();
+          return;
+        }
+        if (request !== formComparison.request || !root.open) return;
+        try {
+          const prior = parseGeneratedFormHtml(text, { compare: true });
+          if (prior.formId !== state.form.formId) formComparison.phase = 'different-form';
+          else {
+            formComparison.before = prior;
+            formComparison.phase = 'ready';
+          }
+        } catch (error) {
+          if (error.message === 'unsupported form format') formComparison.phase = 'unsupported';
+          else if (error.message === 'too many comparison fields') formComparison.phase = 'too-many-fields';
+          else formComparison.phase = 'invalid';
+        }
+        renderFormComparison();
+      }
+
       async function importGeneratedHtmlFile(file) {
         if (!file) return;
         if (file.size > 10 * 1024 * 1024) { AppToast.show({ message: t('importTooLarge'), tone: 'warning', duration: 3000 }); return; }
@@ -2461,6 +2724,19 @@ SOFTWARE.</pre>
       }
 
       $('#applyTemplateButton').addEventListener('click', () => applyTemplate($('#templateSelect').value));
+      const compareDetails = $('#compareFormDetails');
+      compareDetails.querySelector('summary').addEventListener('click', () => { if (compareDetails.open) clearFormComparison(); });
+      compareDetails.addEventListener('toggle', () => { if (!compareDetails.open) clearFormComparison(); });
+      $('#compareHtmlButton').addEventListener('click', () => $('#compareHtmlInput').click());
+      $('#compareHtmlInput').addEventListener('change', event => {
+        const file = event.target.files?.[0] || null;
+        event.target.value = '';
+        compareGeneratedHtmlFile(file);
+      });
+      $('#clearComparisonButton').addEventListener('click', () => {
+        clearFormComparison();
+        $('#compareHtmlButton').focus({ preventScroll: true });
+      });
       $('#importHtmlButton').addEventListener('click', () => $('#importHtmlInput').click());
       $('#importHtmlInput').addEventListener('change', async event => {
         const file = event.target.files?.[0] || null;

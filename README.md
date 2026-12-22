@@ -67,6 +67,12 @@ On a phone, use **Form**, **Fields** and **Settings & export** at the bottom. St
 8. Use **Response history** to search, edit, duplicate, delete, print, export CSV, or save/restore a JSON backup.
 9. To revise an exported form later, use **Import from HTML** in the Builder. The imported HTML is not executed; only the embedded `local-form-schema` JSON is read. Imported field identifiers are treated as data when the Builder renders them.
 
+### Compare before distributing a revision
+
+In **Settings** (**Settings & export** on a phone), open **Compare with a distributed form** beneath **Export HTML** and choose the earlier exported HTML for this same form. Review the previous and current settings for added, removed, or changed fields, relative order, and form settings. Editing the draft updates the comparison while it’s open. Long values may be shortened on screen.
+
+Comparison does not import the file, replace the draft, inspect responses, or change the exported HTML. The old HTML must belong to the same form and include its stable field IDs; an independently created form with the same title is not a match. Use an HTML export up to 10 MiB and 500 fields. Close the section or choose **Clear comparison** to forget the selected file. Keep the old HTML if you want to compare again later.
+
 ### Release downloads
 
 A version-increasing merge into main triggers release verification. After it passes, the release workflow tags the actual main commit and publishes the readable HTML, self-extracting HTML, ZIP and checksums. It does not retarget existing tags or overwrite a published release. GitHub Pages deploys separately.

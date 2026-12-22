@@ -3,6 +3,7 @@
 ## [1.1.0]
 
 - Bring Add field into view sooner on phones, fit both localized titles without a header version, and shorten the workspace guidance.
+- Compare a previous HTML export against the current draft without importing it or reading responses. Review added, removed and changed fields, choice/order and validation changes, and form settings before distributing a revision.
 - Make export easier to find without changing the generated HTML, draft, response and backup behavior. Clarify that the HTML can be handed off offline and answers do not return automatically.
 - Show a field-title preview while dragging, and return keyboard focus when closing Quick Add.
 - Match Browser Kitty's shared About this app disclosure and desktop footer. Tag and package validated version bumps after merge; Pages remains a separate deployment.

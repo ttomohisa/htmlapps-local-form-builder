@@ -61,6 +61,14 @@ The workspace has one short purpose line, with the local-processing badge on the
 
 The existing native field drag shows a small, non-interactive image with the field icon and label alongside the insertion line; mouse drag, button-based adding/reordering and touch alternatives keep their existing data behavior. Keyboard Quick Add focuses the first field, and explicit Close/Escape returns focus to its opener. Help closes via X, Esc or a genuine backdrop click and ends in the shared collapsed About this app section with version, MIT License and the manifest's real UTC build time. The desktop footer carries version/license/source, while phones hide the informational footer.
 
+### Read-only comparison with a distributed HTML form
+
+Under HTML export, open the secondary comparison disclosure and select an earlier Local Form Builder package from the same form lineage. Bound file size at 10 MiB before reading and field count at 500. Require a supported package/schema and unique nonempty stable field IDs; unlike ordinary Import, comparison neither repairs IDs nor advances formVersion. Extract the one inert schema JSON block from detached template content. Do not attach any selected-file nodes to the page or read saved responses.
+
+Only compare canonical form definitions with matching form IDs. Report title, description, entry mode, field additions/removals, relative order of common field IDs, type/label/helper/placeholder, required state, defaults, choices and supported validation settings. Compare choice order among shared values, treating checkbox-group defaults as a selection rather than a click order. Ignore formVersion, filename, language metadata, and generator metadata; insertion/removal alone does not reorder common fields.
+
+Show an explicit no-differences state, changes with prior/current values, and actionable unavailable messages for other forms or unreadable/unsupported files. Render values as text and mark long excerpts shortened; compare full values. Update against the current draft while open without writing storage or mutating form IDs, values, or the existing file. A canceled file picker keeps the current comparison; a new selection, clear or close invalidates pending reads. Comparison state is memory-only and does not survive closing the section or reloading.
+
 ## 4. Field types
 
 Input fields:
