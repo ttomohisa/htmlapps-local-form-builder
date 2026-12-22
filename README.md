@@ -29,7 +29,7 @@ Help and replacement confirmations keep the background still while their content
 - **Take data out explicitly** — Export spreadsheet-friendly CSV, create a complete JSON backup, restore in Add or Replace mode, or print a blank / completed form.
 - **Continue editing later** — The Builder can auto-save its draft locally and safely re-import a previously exported Local Form Builder HTML without executing the imported document.
 - **Private by design** — No account, analytics, telemetry, CDN assets, remote fonts, or runtime external requests. The standalone runtime uses `connect-src 'none'`.
-- **Japanese / English, desktop / mobile** — The Builder has bilingual UI, a three-panel desktop workspace, and Form / Fields / Settings bottom tabs on phones.
+- **Japanese / English, desktop / mobile** — The desktop Fields and Settings panels line up without limiting the height of the form. On phones, the Form, Fields, and Settings & export tabs switch work areas, and Help includes phone controls.
 
 ## Quick start
 

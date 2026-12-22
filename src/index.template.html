@@ -470,7 +470,8 @@
     .dialog-header h2 { margin: 0; font-size: 16px; }
     .dialog-body { min-height: 0; flex: 1 1 auto; padding: 18px 19px calc(24px + env(safe-area-inset-bottom)); overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
     .dialog-body h3 { margin: 22px 0 7px; padding-top: 17px; border-top: 1px solid var(--line); font-size: 13px; }
-    .dialog-body h3:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+    .dialog-body > h3:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+    #helpMobileSection { display: none; }
     .dialog-body p, .dialog-body li { color: var(--muted); font-size: 12px; line-height: 1.7; }
     .dialog-body ol, .dialog-body ul { margin: 7px 0 0; padding-left: 21px; }
     .dialog-body li + li { margin-top: 5px; }
@@ -493,6 +494,18 @@
     .app-confirm-button.danger { border-color: var(--danger); background: var(--danger); color: #fff; }
 
     .app-mobile-bottom-bar { display: none; }
+    @media (width > 980px) {
+      /* Only the side panels size the first row; a taller form continues in the second. */
+      .builder-grid { grid-template-rows: max-content minmax(0, 1fr); row-gap: 0; }
+      .builder-grid > .palette-panel { grid-area: 1 / 1; align-self: stretch; display: flex; flex-direction: column; }
+      .builder-grid > .canvas-panel { grid-area: 1 / 2 / span 2; }
+      .builder-grid > .settings-panel { grid-area: 1 / 3; align-self: stretch; }
+      .palette-panel .panel-head { flex-shrink: 0; }
+      .palette-panel .panel-body {
+        flex: 1; height: auto; max-height: none; min-height: clamp(300px, calc(100dvh - 190px), 520px);
+        contain: size; overscroll-behavior-y: auto;
+      }
+    }
     @media (max-width: 980px) {
       .builder-grid { grid-template-columns: minmax(170px, .72fr) minmax(380px, 1.4fr); }
       .settings-panel { grid-column: 1 / -1; }
@@ -502,6 +515,7 @@
     }
     @media (max-width: 600px) {
       :root { --header-height: 58px; }
+      #helpMobileSection { display: block; }
       body.has-mobile-bottom-bar { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
       .header-inner, .main, footer { width: min(100% - 20px, 1480px); }
       .header-inner { padding-inline: 0; }
@@ -937,8 +951,10 @@
         <li data-i18n="helpPreviewLanguage">言語を切り替えると表示中の入力エラーも翻訳されます。回答はそのまま残り、再チェックは行いません。</li>
         <li data-i18n="helpOptionalRadio">必須でないラジオボタンは「選択を解除」で未選択に戻せます。保存中は操作を待ち、保存に失敗した場合は残っている入力内容で再試行できます。</li>
       </ol>
-      <h3 data-i18n="helpMobileTitle">スマートフォン</h3>
-      <p data-i18n="helpMobileBody">画面下の「フォーム」「項目」「設定・保存」で切り替えます。項目の追加や並べ替えにドラッグは不要です。</p>
+      <section id="helpMobileSection" aria-labelledby="helpMobileTitle">
+        <h3 id="helpMobileTitle" data-i18n="helpMobileTitle">スマートフォン</h3>
+        <p data-i18n="helpMobileBody">画面下の「フォーム」「項目」「設定・保存」で切り替えます。項目の追加や並べ替えにドラッグは不要です。</p>
+      </section>
       <h3 data-i18n="helpPrivacyTitle">プライバシー</h3>
       <p data-i18n="helpPrivacyBody">フォームも回答もサーバーへ送られません。回答は保存が使える場合、回答した端末のブラウザーに残ります。ほかの端末へ移すときは、回答履歴からCSVやJSONを書き出してください。</p>
       <h3 data-i18n="helpNotesTitle">下書きとファイル</h3>

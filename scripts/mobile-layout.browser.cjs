@@ -6,8 +6,67 @@ const cfg={"slug": "local-form-builder", "bp": 600, "nav": "#appMobileBottomBar"
 const evidence=path.resolve(process.env.FORM_QA_LAYOUT_DIR||'test-results/mobile-layout');
 const config=require(path.resolve('app.config.json'));
 async function bounds(locator,width,height,label,vertical=true){const r=await locator.boundingBox();assert.ok(r&&r.x>=-1&&r.x+r.width<=width+1&&(!vertical||(r.y>=-1&&r.y+r.height<=height+1)),label+': bounds '+JSON.stringify(r));}
+async function desktopSidePanels(page,label){
+ const fields=page.locator('#fieldsPage'),form=page.locator('#formPage'),settings=page.locator('#settingsPage');
+ const compare=settings.locator('#compareFormDetails > summary');
+ const snapshot=async phase=>{
+  const [left,center,right]=await Promise.all([fields.boundingBox(),form.boundingBox(),settings.boundingBox()]);
+  assert.ok(left&&center&&right&&left.x+left.width<=center.x+1&&center.x+center.width<=right.x+1,
+   label+': side panels still flank the form ('+phase+')');
+  assert.ok(Math.abs(left.y-right.y)<=1&&Math.abs(left.y+left.height-right.y-right.height)<=1,
+   label+': desktop side panel top and bottom edges align ('+phase+'): '+JSON.stringify({left,right}));
+  return right.height;
+ };
+ await page.waitForFunction(()=>document.querySelector('#draftStatus').dataset.state!=='idle');
+ const initialHeight=await snapshot('closed comparison');
+ if(page.viewportSize().height<=568){
+  const palette=fields.locator('.panel-body'),box=await palette.boundingBox();
+  await palette.evaluate(el=>{el.scrollTop=el.scrollHeight;});
+  await page.mouse.move(box.x+box.width/2,Math.min(box.y+box.height/2,page.viewportSize().height-10));
+  await page.mouse.wheel(0,180);
+  await page.waitForFunction(()=>scrollY>0);
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+ }
+ await compare.click();
+ await settings.locator('#compareHtmlButton').waitFor();
+ assert.ok(await snapshot('open comparison')>initialHeight,label+': expanded comparison is not clipped inside a fixed desktop height');
+ for(const action of [settings.locator('#importHtmlButton'),fields.locator('.palette-group > summary').last()]){
+  await action.scrollIntoViewIfNeeded();
+  assert.ok(await action.evaluate(element=>{
+   const box=element.getBoundingClientRect();
+   return element.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2));
+  }),label+': existing Settings or Add Fields action remains reachable');
+ }
+ await compare.click();
+ assert.ok(Math.abs(await snapshot('closed comparison again')-initialHeight)<=1,label+': side panels return to their starting height');
+ await page.evaluate(()=>{scrollTo({top:0,behavior:'instant'});document.querySelector('#fieldsPage .panel-body').scrollTop=0;});
+}
+async function phoneHelpVisibility(page,dialog,language,width,height,label){
+ const heading=dialog.locator('[data-i18n="helpMobileTitle"]'),copy=dialog.locator('[data-i18n="helpMobileBody"]');
+ const localizedHeading=language==='ja'?'スマートフォン':'Smartphones';
+ const accessible=dialog.getByRole('heading',{name:localizedHeading,exact:true});
+ const verify=async w=>{
+  const mobile=w<=cfg.bp, marker=label+': phone Help at '+w+'px';
+  assert.equal(await heading.isVisible(),mobile,marker+' heading');
+  assert.equal(await copy.isVisible(),mobile,marker+' body');
+  assert.equal(await accessible.count(),Number(mobile),marker+' accessible heading');
+  assert.ok(await dialog.isVisible(),marker+' dialog remains open');
+  if(mobile){
+   assert.equal((await heading.textContent()).trim(),localizedHeading);
+   const navLabels=await page.locator(cfg.nav+' [data-mobile-key] span').allTextContents();
+   assert.equal(navLabels.length,3);
+   const text=await copy.innerText();
+   navLabels.forEach(navLabel=>assert.ok(text.includes(navLabel),marker+' identifies '+navLabel));
+  }
+ };
+ await verify(width);
+ for(const w of [cfg.bp+1,cfg.bp,width]){
+  await page.setViewportSize({width:w,height});
+  await verify(w);
+ }
+}
 async function main(){fs.mkdirSync(evidence,{recursive:true});const browser=await chromium.launch(process.env.LOCAL_FORM_CHROMIUM?{executablePath:process.env.LOCAL_FORM_CHROMIUM}:{});
-try{const cases=[];for(const language of ['ja','en'])for(const [width,height]of [[1360,900],[cfg.bp+1,568],[cfg.bp,568],[320,568],[393,252]])cases.push({file:'dist/index.html',language,width,height});cases.push({file:'dist/index.self-extract.html',language:'en',width:360,height:640},{file:cfg.slug+'.html',language:'ja',width:1360,height:900});
+try{const cases=[];for(const language of ['ja','en'])for(const [width,height]of [[1360,900],[cfg.bp+1,568],[cfg.bp,568],[320,568],[393,252]])cases.push({file:'dist/index.html',language,width,height});cases.push({file:'dist/index.html',language:'en',width:981,height:568},{file:'dist/index.html',language:'ja',width:980,height:568},{file:'dist/index.self-extract.html',language:'en',width:360,height:640},{file:cfg.slug+'.html',language:'ja',width:1360,height:900});
 for(const {file,language,width,height}of cases){const context=await browser.newContext({viewport:{width,height},locale:language,reducedMotion:'reduce'}),page=await context.newPage(),errors=[],requests=[],label=`${file} ${language} ${width}x${height}`;
 page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('request',r=>{if(/^https?:/.test(r.url()))requests.push(r.url());});
 try{await page.goto(pathToFileURL(path.resolve(file)).href);await page.locator('#helpButton').waitFor();
@@ -29,6 +88,16 @@ if(height>=568&&width<=cfg.bp) {
  const c=await page.locator('#addFirstFieldButton').boundingBox();
  assert.ok(c&&c.y>=0&&c.y+c.height<=height,label+': first Add field action above the fold');
 }
+if(width>980){
+ await desktopSidePanels(page,label);
+ if(file==='dist/index.html'&&width===1360){
+  await page.mouse.move(0,0);
+  await page.screenshot({path:path.join(evidence,`${language}-desktop-panels.png`),fullPage:true});
+ }
+}else if(width>cfg.bp){
+ const [fields,form,settings]=await Promise.all(['#fieldsPage','#formPage','#settingsPage'].map(selector=>page.locator(selector).boundingBox()));
+ assert.ok(fields&&form&&settings&&settings.y>=Math.max(fields.y+fields.height,form.y+form.height)-1,label+': tablet Settings still appears below the pair');
+}
 const quick=page.locator('#quickAddPanel');
 const firstAdd=page.locator('#addFirstFieldButton');
 await firstAdd.focus(); await page.keyboard.press('Enter');await quick.waitFor();
@@ -40,12 +109,27 @@ await quick.waitFor({state:'hidden'});assert.ok(await firstAdd.evaluate(e=>e===d
 await firstAdd.click();await page.locator('[data-quick-add-type="text"]').click();
 await page.waitForFunction(()=>document.querySelector('#fieldCount').textContent==='1');
 assert.equal(await page.locator('#quickAddPanel').isVisible(),false);
+if(file==='dist/index.html'&&language==='en'&&width===1360){
+ const heights=()=>page.evaluate(()=>['#fieldsPage','#formPage','#settingsPage'].map(id=>document.querySelector(id).getBoundingClientRect().height));
+ const [initial,initialCanvas]=await heights();
+ for(let count=1;count<15;count++)await page.locator('#fieldPalette [data-add-type="text"]').click();
+ assert.equal(await page.locator('#fieldCount').textContent(),'15');
+ const [fields,canvas,settings]=await heights();
+ assert.ok(canvas>initialCanvas&&canvas>fields,label+': a long form still grows independently');
+ assert.ok(Math.abs(fields-initial)<=1&&Math.abs(settings-initial)<=1,label+': a long form does not stretch either side panel');
+}
 if(cfg.nav){assert.equal(await page.locator(cfg.nav).isVisible(),width<=cfg.bp,label+': functional navigation');if(width<=cfg.bp)await bounds(page.locator(cfg.nav),width,height,label);}
 for(const w of [cfg.bp+1,cfg.bp,width]){await page.setViewportSize({width:w,height});assert.equal(await page.locator('body > footer').isVisible(),w>cfg.bp,label+': footer resize');}
 await page.evaluate(()=>scrollTo({left:0,top:0,behavior:'instant'}));await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+': page width');if(cfg.nav&&width<=cfg.bp)await bounds(page.locator(cfg.nav),width,height,label);
 await page.locator('#helpButton').click();
 const dialog=page.locator('#helpDialog'),body=dialog.locator('.dialog-body'),details=body.locator(':scope > details.build-details');
+await phoneHelpVisibility(page,dialog,language,width,height,label);
+if(file==='dist/index.html'&&width===320){
+ await dialog.locator('[data-i18n="helpMobileBody"]').scrollIntoViewIfNeeded();
+ await page.mouse.move(0,0);
+ await page.screenshot({path:path.join(evidence,`${language}-320-phone-help.png`)});
+}
 assert.ok(await details.evaluate(e=>e===e.parentElement.lastElementChild&&!e.open),label+': Help-tail About, initially collapsed');
 const summary=details.locator(':scope > summary');
 assert.equal((await summary.innerText()).trim(),language==='ja'?'アプリ情報':'About this app');

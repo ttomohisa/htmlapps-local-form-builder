@@ -14,6 +14,11 @@
 For GitHub Pages, one initial request downloads the HTML. Clear the Network panel after the page has loaded, then test the complete app flow.
 
 
+## Responsive Builder and Help
+
+1. In a three-column desktop layout, confirm that Fields and Settings end at the same height. Expand the comparison in Settings and confirm the side panels still align without forcing the form canvas to grow. All settings remain reachable by scrolling.
+2. Open Help at 600px and 601px. In Japanese and English, the smartphone navigation section is visible only at 600px and below, including after resizing the open dialog. About this app remains available in either layout.
+
 ## Compare a prior exported form
 
 1. Export a form, then edit its field labels, choice order, required setting, a validation rule and the title without creating a new form.
