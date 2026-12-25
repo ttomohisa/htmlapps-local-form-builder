@@ -4,7 +4,7 @@ const html=fs.readFileSync(process.env.REVIEW_APP_SOURCE||process.env.FORM_BUILD
 test('hide only the informational page footer at the existing phone breakpoint',()=>{assert.ok(html.includes('@media (max-width: 600px) { body > footer { display: none; } }'));assert.match(html,/localBadge\s*:\s*'Fully local processing'/);});
 test('shared About disclosure is last in Help and contains the version, license and build time',()=>{
   const help=html.match(/<dialog id="helpDialog"[^]*?<\/dialog>/)[0];
-  assert.match(help,/<details class="build-details">[^]*?<\/details>\s*(?:<!--\s*APP:HELP:END\s*-->\s*)?<\/div>\s*<\/dialog>$/);
+  assert.match(help,/<details data-bk-about class="build-details">[^]*?<\/details>\s*(?:<!--\s*APP:HELP:END\s*-->\s*)?<\/div>\s*<\/dialog>$/);
   for(const id of ['buildVersion','builtAt']){
     assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1);
     assert.ok(help.includes('id="'+id+'"'));

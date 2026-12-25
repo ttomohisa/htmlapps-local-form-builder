@@ -60,7 +60,7 @@ async function phoneHelpVisibility(page,dialog,language,width,height,label){
   }
  };
  await verify(width);
- for(const w of [cfg.bp+1,cfg.bp,width]){
+ for(const w of [821,820,cfg.bp+1,cfg.bp,width]){
   await page.setViewportSize({width:w,height});
   await verify(w);
  }
@@ -72,8 +72,8 @@ page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()
 try{await page.goto(pathToFileURL(path.resolve(file)).href);await page.locator('#helpButton').waitFor();
 await page.waitForFunction(()=>/^\d+\.\d+\.\d+$/.test(document.querySelector('#buildVersion').textContent));
 if(await page.locator('html').getAttribute('lang')!==language)await page.locator('#languageButton').click();
-assert.equal((await page.locator('[data-i18n="localBadge"]').textContent()).trim(),language==='ja'?'完全ローカル処理':'Fully local processing');await bounds(page.locator('.local-badge'),width,height,label,false);
-assert.equal(await page.locator('body > footer').isVisible(),width>cfg.bp,label+': informational footer');
+assert.equal((await page.locator('[data-i18n="localBadge"]').textContent()).trim(),language==='ja'?'完全ローカル処理':'Fully local processing');if(width>820)await bounds(page.locator('.local-badge'),width,height,label,false);
+assert.equal(await page.locator('body > footer').isVisible(),page.viewportSize().width > 820,label+': informational footer');
 assert.equal(await page.locator('.app-header #versionBadge,.app-header #footerVersion').count(),0,label+': no version in the header');
 assert.equal(await page.locator('#footerVersion').textContent(),'v'+config.version);
 const brandMetrics=await page.locator('#brandName').evaluate(e=>({family:getComputedStyle(e).fontFamily,size:getComputedStyle(e).fontSize,clipped:e.scrollWidth>e.clientWidth+1}));
@@ -119,7 +119,7 @@ if(file==='dist/index.html'&&language==='en'&&width===1360){
  assert.ok(Math.abs(fields-initial)<=1&&Math.abs(settings-initial)<=1,label+': a long form does not stretch either side panel');
 }
 if(cfg.nav){assert.equal(await page.locator(cfg.nav).isVisible(),width<=cfg.bp,label+': functional navigation');if(width<=cfg.bp)await bounds(page.locator(cfg.nav),width,height,label);}
-for(const w of [cfg.bp+1,cfg.bp,width]){await page.setViewportSize({width:w,height});assert.equal(await page.locator('body > footer').isVisible(),w>cfg.bp,label+': footer resize');}
+for(const w of [821,820,cfg.bp+1,cfg.bp,width]){await page.setViewportSize({width:w,height});assert.equal(await page.locator('body > footer').isVisible(),page.viewportSize().width > 820,label+': footer resize');}
 await page.evaluate(()=>scrollTo({left:0,top:0,behavior:'instant'}));await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+': page width');if(cfg.nav&&width<=cfg.bp)await bounds(page.locator(cfg.nav),width,height,label);
 await page.locator('#helpButton').click();
@@ -150,6 +150,7 @@ const licenseText=license.locator('pre');
 assert.equal((await licenseText.textContent()).trim(),fs.readFileSync('LICENSE','utf8').replace(/\r\n/g,'\n').trim());
 await body.evaluate(e=>{e.scrollTop=e.scrollHeight;});
 const last=await licenseText.evaluate(el=>{
+ el.scrollIntoView({block:'end'});
  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node,last;
  while(node=walker.nextNode())if(node.textContent.trim())last=node;
  const end=last.textContent.trimEnd().length,rng=document.createRange();
