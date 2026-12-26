@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.1]
+
+- Show the field confirmation in the header. The new field can be edited or duplicated immediately, including after rotation. The English field count now uses the singular for one field.
+
 ## [1.1.0]
 
 - Bring Add field into view sooner on phones, fit both localized titles without a header version, and shorten the workspace guidance.
