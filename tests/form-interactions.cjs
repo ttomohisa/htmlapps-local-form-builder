@@ -27,11 +27,11 @@ function builder(language = 'en', required = false) {
   const d = dom();
   const state = { canvasMode: 'preview', previewWidth: 'desktop', form: { title: 'Synthetic', description: '', formId: 'synthetic', schemaVersion: 1, formVersion: 1, fields: fields(required) }, previewValues: { notes: 'Keep' }, previewErrors: { [fieldId]: 'Old choice error', notes: 'Old notes error' } };
   const storageWrites = [], announcements = [];
-  const context = vm.createContext({ state, language, APP_CONFIG: { name: 'Local Form Builder', nameJa: 'ローカルフォーム作成' }, $: d.element, CSS: { escape: String },
+  const context = vm.createContext({ state, language, APP_CONFIG: { name: 'Local Form Builder', nameJa: 'ローカルフォーム作成' }, $: selector => selector === '.app-header #appToast.show' ? d.elements.get(selector) : d.element(selector), CSS: { escape: String },
     document: { documentElement: {}, querySelector: d.element, querySelectorAll: () => [], createElement: () => ({ checkValidity: () => false }) },
     requestAnimationFrame: fn => fn(), matchMedia: () => ({ matches: true }), announce: message => announcements.push(message), renderSchema() {},
     renderPalette() {}, renderQuickAddMenu() {}, renderInspector() {}, draftStatusState: 'saved', storageKeys: { language: 'language' },
-    writeStorage: (key, value) => storageWrites.push([key, value]), AppToast: { show() {} } });
+    writeStorage: (key, value) => storageWrites.push([key, value]), AppToast: { show() {}, dismiss() { d.elements.delete('.app-header #appToast.show'); } } });
   vm.runInContext(source.slice(source.indexOf('      const translations ='), source.indexOf('      const $ =')), context);
   const wanted = ['t','fieldById','previewValueFor','renderRuntimeField','renderRuntimeCanvas','renderCanvas','normalizedOptions','supportsTextLength','escapeHtml','formatMessage','resetPreviewValues','clearPreviewRadio','isInputType','validateFieldValue','validatePreview','applyLanguage','renderAll','setDraftStatus','refreshPreviewErrorLanguage'];
   for (const match of source.matchAll(/^      function (\w+)\([^\n]*(?:\n[\s\S]*?^      \}|\{[^\n]*\})/gm)) if (wanted.includes(match[1])) vm.runInContext(match[0], context);
@@ -52,6 +52,15 @@ function builder(language = 'en', required = false) {
   }
   return { ...d, state, context, clear, press, input, storageWrites, announcements, html: f => context.renderRuntimeField(f || state.form.fields[0]) };
 }
+test('Switching language dismisses a field confirmation but leaves unrelated feedback alone', () => {
+  const h = builder('ja');
+  const active = '.app-header #appToast.show';
+  h.element(active);
+  h.press('languageButton');
+  assert.equal(h.elements.has(active), false);
+  h.context.AppToast.dismiss = () => assert.fail('No header confirmation is showing');
+  h.press('languageButton');
+});
 function generated(language = 'en', { required = false, edit = false, mode = 'normal', id = fieldId } = {}) {
   const d = dom(), pending = [], writes = [], completions = [], timers = [];
   const schema = { formId: 'synthetic', schemaVersion: 1, formVersion: 1, title: 'Synthetic', inputMode: mode, fields: fields(required) };

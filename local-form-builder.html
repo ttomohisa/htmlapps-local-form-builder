@@ -703,6 +703,29 @@
     [data-bk-panel="help"] .dialog-body,[data-bk-panel="help"] .help-body{flex:1 1 auto;min-height:0;overscroll-behavior:contain}
     [data-bk-panel="help"] [data-bk-about] pre{tab-size:2}
     @media(max-width:820px){.local-badge,.local-processing-badge,.app-overview .privacy-chip,#localBadge,[data-i18n=localBadge]{display:none!important}}
+
+    /* Use the existing header row so feedback cannot cover the next control. */
+    .app-header #appToast { display: none; }
+    .app-header #appToast.show {
+      position: static; display: flex; align-items: center; gap: 6px;
+      min-width: 0; max-width: none; width: auto; padding: 0;
+      border: 0; background: transparent; box-shadow: none;
+      color: var(--accent, #16624f); transform: none; transition: none;
+    }
+    .app-header #appToastMessage {
+      min-width: 0; overflow-wrap: anywhere; font-size: 13px; font-weight: 600; line-height: 1.35;
+    }
+    @media (max-width: 600px) {
+      .brand:has(> #appToast.show) { flex: 1 1 0; min-width: 0; }
+      .brand:has(> #appToast.show) {
+        display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: 1px;
+      }
+      .brand:has(> #appToast.show) .brand-mark { grid-column: 1; grid-row: 1 / 3; }
+      .brand:has(> #appToast.show) .brand-copy { grid-column: 2; grid-row: 1; }
+      .brand:has(> #appToast.show) .brand-meta { display: none; }
+      .brand > #appToast.show { grid-column: 2; grid-row: 2; }
+      .app-header .header-actions { flex-shrink: 0; }
+    }
   </style>
 </head>
 <body class="has-mobile-bottom-bar has-mobile-page-tabs">
@@ -1031,7 +1054,7 @@
       <!-- APP:HELP:BEGIN Local Form Builder help. -->
       <h3 data-i18n="helpBasicsTitle">基本操作</h3>
       <ol>
-        <li data-i18n="helpStep1">「項目を追加」からクリックで末尾へ追加するか、項目をフォーム内の好きな位置へドラッグして挿入します。</li>
+        <li data-i18n="helpStep1">「項目を追加」からクリックで末尾へ追加するか、項目をフォーム内の好きな位置へドラッグして挿入します。画面上部に追加の通知が出ている間も、項目名の編集や複製ができます。</li>
         <li data-i18n="helpStep2">フォーム上の項目を選択すると、その場で質問文・種類・選択肢・必須設定を編集できます。初期値や入力チェックは「詳細設定」から編集します。</li>
         <li data-i18n="helpStep3">「プレビュー」で入力チェックを確認し、「HTMLを書き出す」から独立して動くフォームHTMLを保存できます。項目の複製・並べ替え・削除Undoも利用できます。</li>
         <li data-i18n="helpChoiceEditing">選択肢名は入力を確定すると反映されます。空欄や重複は元に戻り、削除時は選択数の上限・下限も調整します。有効な初期値・プレビュー回答は維持します。</li>
@@ -1086,7 +1109,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre>
         </details>
-        <div data-bk-info data-name="Local Form Builder" data-version="1.1.0" data-built="2026-12-25 08:23 UTC" data-revision="" data-variant="">
+        <div data-bk-info data-name="Local Form Builder" data-version="1.1.1" data-built="2026-12-26 07:31 UTC" data-revision="" data-variant="">
           <p class="bk-credit">Copyright (c) 2026 ttomohisa</p>
           <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><a data-bk-source href="https://github.com/ttomohisa/htmlapps-local-form-builder" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-local-form-builder</a></div>
           <div class="bk-actions">
@@ -1107,8 +1130,8 @@ SOFTWARE.</pre>
     (() => {
       'use strict';
 
-      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Local Form Builder","nameJa":"ローカルフォーム作成","slug":"local-form-builder","version":"1.1.0","description":"Build forms locally, export them as portable standalone HTML files, and manage responses on the device without a cloud form service.","descriptionJa":"フォームをブラウザー内で作成し、持ち運べる単一HTMLとして書き出し、回答も端末内で管理できる完全ローカルのフォームビルダーです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-local-form-builder"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
-      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-25T08:23:37.0640361Z","app":{"name":"Local Form Builder","slug":"local-form-builder","version":"1.1.0"},"dependencies":[]};
+      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Local Form Builder","nameJa":"ローカルフォーム作成","slug":"local-form-builder","version":"1.1.1","description":"Build forms locally, export them as portable standalone HTML files, and manage responses on the device without a cloud form service.","descriptionJa":"フォームをブラウザー内で作成し、持ち運べる単一HTMLとして書き出し、回答も端末内で管理できる完全ローカルのフォームビルダーです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-local-form-builder"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
+      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-26T07:31:56.1315785Z","app":{"name":"Local Form Builder","slug":"local-form-builder","version":"1.1.1"},"dependencies":[]};
       const assetBundle = {"schemaVersion":2,"dependencies":{}};
       const blobUrls = new Set();
       const assetByteCache = new Map();
@@ -1194,12 +1217,12 @@ SOFTWARE.</pre>
           choiceNameInvalid: '選択肢は空欄や重複にできません。元の名前に戻しました。',
           helpTitle: '使い方と注意事項', close: '閉じる',
           lead: 'フォームを作り、オフライン用HTMLに保存。', localBadge: '完全ローカル処理',
-          fieldsTitle: '項目を追加', fieldsBody: '追加する項目を選びます。', formCanvasTitle: 'フォーム', fieldCountSuffix: '項目', addFieldShort: '項目を追加', addField: '項目を追加', quickAddTitle: '追加する項目を選択', quickAddBody: 'クリックで末尾に追加、ドラッグで好きな位置に挿入できます。', dragAddHint: 'ドラッグして好きな位置に追加', dropFieldHere: 'ここにドロップして項目を追加',
+          fieldsTitle: '項目を追加', fieldsBody: '追加する項目を選びます。', formCanvasTitle: 'フォーム', fieldCountSuffix: '項目', fieldCountSingle: '項目', addFieldShort: '項目を追加', addField: '項目を追加', quickAddTitle: '追加する項目を選択', quickAddBody: 'クリックで末尾に追加、ドラッグで好きな位置に挿入できます。', dragAddHint: 'ドラッグして好きな位置に追加', dropFieldHere: 'ここにドロップして項目を追加',
           settingsTitle: '設定', settingsBody: 'フォーム全体と書き出しを設定します。項目はフォーム上で直接編集します。', formSettings: 'フォーム設定', formTitle: 'フォーム名', formDescription: '説明', inputMode: '入力モード', inputModeNormal: '通常', inputModeNormalHelp: '保存後に完了画面を表示し、次の回答または回答履歴へ進めます。', inputModeContinuous: '連続入力', inputModeContinuousHelp: '受付・アンケート向け。保存後にフォームへ自動で戻ります。', fieldSettings: '選択項目', inspectorEmpty: 'フォーム上の項目を選ぶと、ここで内容を編集できます。',
           fieldLabel: 'ラベル / 内容', fieldContent: '内容', fieldType: '項目の種類', advancedSettings: '詳細設定', helperText: '補足', placeholder: 'プレースホルダー', choiceOptions: '選択肢', addChoice: '選択肢を追加', defaultValue: '初期値', noDefault: '未選択', clearSelection: '選択を解除', required: '必須にする', duplicateField: '複製', deleteField: '項目を削除',
           emptyTitle: 'まだ項目がありません', emptyBody: '項目を追加して、質問や説明を書きます。', editFormSettings: 'フォーム設定を編集',
           mobileForm: 'フォーム', mobileFields: '項目', mobileSettings: '設定・保存', mobileNavLabel: '作業画面', schemaTitle: 'フォーム構造（開発確認）', buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: '本体ライセンス', builtAt: '生成日時', licenseTextTitle: 'ライセンス全文',
-          helpBasicsTitle: '基本操作', helpStep1: '「項目を追加」からクリックで末尾へ追加するか、項目をフォーム内の好きな位置へドラッグして挿入します。', helpStep2: 'フォーム上の項目を選択すると、その場で質問文・種類・選択肢・必須設定を編集できます。初期値や入力チェックは「詳細設定」から編集します。', helpStep3: '「プレビュー」で入力チェックを確認し、「HTMLを書き出す」から独立して動くフォームHTMLを保存できます。項目の複製・並べ替え・削除Undoも利用できます。',
+          helpBasicsTitle: '基本操作', helpStep1: '「項目を追加」からクリックで末尾へ追加するか、項目をフォーム内の好きな位置へドラッグして挿入します。画面上部に追加の通知が出ている間も、項目名の編集や複製ができます。', helpStep2: 'フォーム上の項目を選択すると、その場で質問文・種類・選択肢・必須設定を編集できます。初期値や入力チェックは「詳細設定」から編集します。', helpStep3: '「プレビュー」で入力チェックを確認し、「HTMLを書き出す」から独立して動くフォームHTMLを保存できます。項目の複製・並べ替え・削除Undoも利用できます。',
           helpMobileTitle: 'スマートフォン', helpMobileBody: "画面下の「フォーム」「項目」「設定・保存」で切り替えます。項目の追加や並べ替えにドラッグは不要です。",
            helpPrivacyTitle: 'プライバシー', helpPrivacyBody: 'フォームも回答もサーバーへ送られません。回答は保存が使える場合、回答した端末のブラウザーに残ります。ほかの端末へ移すときは、回答履歴からCSVやJSONを書き出してください。', helpNotesTitle: '下書きとファイル', helpNoteMemory: 'Builderの編集中フォームは、利用可能な場合、この端末へ自動保存します。起動時に前回の続きから再開できます。', helpNoteFuture: "テンプレートからフォームを作成でき、以前書き出したLocal Form BuilderのHTMLを読み込んで再編集できます。回答履歴、CSV / JSON、印刷も利用できます。",  helpOffline: '書き出したフォームHTMLはインターネットなしで開けます。編集用の下書きと、書き出したフォームで入力した回答は別に保存されます。',
           templatesTitle: 'テンプレートから開始', templatesBody: '用途に近いひな形を読み込み、あとから自由に編集できます。', templateBlank: '空のフォーム', templateEvent: 'イベント受付', templateInspection: '現場点検', templateSurvey: 'アンケート', templateChecklist: 'チェックリスト', templateInterview: 'ヒアリングシート', applyTemplate: '適用', templateReplaceTitle: 'テンプレートを適用しますか？', templateReplaceBody: '現在のフォーム内容は置き換わります。必要なら先にHTMLを書き出してください。', templateApplied: 'テンプレートを適用しました', workspaceData: '作業データ', workspaceDataBody: '編集中のフォームをこの端末に自動保存します。以前書き出したフォームHTMLも再編集できます。', importHtml: 'HTMLから読み込む', newForm: '新しいフォーム', newFormTitle: '新しいフォームを作りますか？', newFormBody: '現在の編集中フォームを空のフォームへ置き換えます。', newFormCreated: '新しいフォームを作成しました', importReplaceTitle: 'このHTMLを読み込みますか？', importReplaceBody: '現在のフォーム内容は、読み込んだフォームで置き換わります。', importInvalid: 'Local Form Builderで作成した対応HTMLを読み込めませんでした。', importTooLarge: 'HTMLファイルが大きすぎます。', importLoaded: 'HTMLからフォームを読み込みました', importVersion: 'フォーム版 {version} として編集します', draftChecking: '自動保存を確認しています…', draftSaved: '編集中のフォームをこの端末に自動保存しています', draftUnavailable: 'この環境ではBuilderの自動保存を利用できません', draftFoundTitle: '前回のフォームがあります', draftFoundBody: 'この端末に前回編集中だったフォームが残っています。', continueDraft: '続きから編集', startNew: '新しく作る', draftRestored: '前回のフォームを復元しました', paletteInputs: '入力', paletteChoices: '選択', paletteLayout: '表示',
@@ -1223,12 +1246,12 @@ SOFTWARE.</pre>
           choiceNameInvalid: 'Choices must be non-empty and unique. The original name was restored.',
           helpTitle: 'How to use & notes', close: 'Close',
           lead: 'Build a form and save it as offline HTML.', localBadge: 'Fully local processing',
-          fieldsTitle: 'Add fields', fieldsBody: 'Choose a field type to add.', formCanvasTitle: 'Form', fieldCountSuffix: 'fields', addFieldShort: 'Add field', addField: 'Add field', quickAddTitle: 'Choose a field to add', quickAddBody: 'Click to append, or drag a field to insert it anywhere.', dragAddHint: 'Drag to insert anywhere', dropFieldHere: 'Drop here to add the field',
+          fieldsTitle: 'Add fields', fieldsBody: 'Choose a field type to add.', formCanvasTitle: 'Form', fieldCountSuffix: 'fields', fieldCountSingle: 'field', addFieldShort: 'Add field', addField: 'Add field', quickAddTitle: 'Choose a field to add', quickAddBody: 'Click to append, or drag a field to insert it anywhere.', dragAddHint: 'Drag to insert anywhere', dropFieldHere: 'Drop here to add the field',
           settingsTitle: 'Settings', settingsBody: 'Configure the form and export. Edit fields directly on the form.', formSettings: 'Form settings', formTitle: 'Form title', formDescription: 'Description', inputMode: 'Entry mode', inputModeNormal: 'Normal', inputModeNormalHelp: 'After saving, show a completion screen with Next response and Response history actions.', inputModeContinuous: 'Continuous entry', inputModeContinuousHelp: 'For reception desks and surveys. Return to a fresh form automatically after saving.', fieldSettings: 'Selected field', inspectorEmpty: 'Select a field on the form to edit it here.',
           fieldLabel: 'Label / content', fieldContent: 'Content', fieldType: 'Field type', advancedSettings: 'Advanced settings', helperText: 'Helper text', placeholder: 'Placeholder', choiceOptions: 'Choices', addChoice: 'Add choice', defaultValue: 'Default value', noDefault: 'No default', clearSelection: 'Clear selection', required: 'Required', duplicateField: 'Duplicate', deleteField: 'Delete field',
           emptyTitle: 'No fields yet', emptyBody: 'Add a field to start writing your questions.', editFormSettings: 'Edit form settings',
           mobileForm: 'Form', mobileFields: 'Fields', mobileSettings: 'Settings & export', mobileNavLabel: 'Work areas', schemaTitle: 'Form schema (development check)', buildInfo: 'About this app', appVersion: 'Version', appLicense: 'App license', builtAt: 'Built at', licenseTextTitle: 'Full license text',
-          helpBasicsTitle: 'Basics', helpStep1: 'Use Add field to append with a click, or drag a field into any position in the form.', helpStep2: 'Select a field on the form to edit its question text, type, choices, and Required setting in place. Default values and validation are available under Advanced settings.', helpStep3: 'Use Preview to exercise validation, then use Export HTML to save a form that runs independently. Duplicate, reorder, and deletion Undo remain available in Edit mode.',
+          helpBasicsTitle: 'Basics', helpStep1: 'Use Add field to append with a click, or drag a field into any position in the form. You can edit the label or duplicate the field while the header confirms the addition.', helpStep2: 'Select a field on the form to edit its question text, type, choices, and Required setting in place. Default values and validation are available under Advanced settings.', helpStep3: 'Use Preview to exercise validation, then use Export HTML to save a form that runs independently. Duplicate, reorder, and deletion Undo remain available in Edit mode.',
           helpMobileTitle: 'Smartphones', helpMobileBody: "Use Form, Fields, and Settings & export at the bottom. You can add or reorder fields without dragging.",
            helpPrivacyTitle: 'Privacy', helpPrivacyBody: 'Forms and responses are not sent to a server. When storage is available, responses stay in the browser on the device that collected them. To move answers, export CSV or JSON from Response history.', helpNotesTitle: 'Drafts and files', helpNoteMemory: 'When browser storage is available, the Builder automatically saves the form being edited on this device and can resume it on the next launch.', helpNoteFuture: "Create a form from a template, or reopen a previously exported Local Form Builder HTML to edit it. Response history, CSV / JSON, and printing are also available.",  helpOffline: 'The exported form opens without internet access. Builder drafts and responses from an exported form are saved separately.',
           templatesTitle: 'Start from a template', templatesBody: 'Load a form close to your use case, then edit it freely.', templateBlank: 'Blank form', templateEvent: 'Event reception', templateInspection: 'Site inspection', templateSurvey: 'Survey', templateChecklist: 'Checklist', templateInterview: 'Interview sheet', applyTemplate: 'Apply', templateReplaceTitle: 'Apply this template?', templateReplaceBody: 'The current form will be replaced. Export it first if you need to keep a copy.', templateApplied: 'Template applied', workspaceData: 'Working data', workspaceDataBody: 'The Builder auto-saves the form on this device when storage is available. You can also re-import a previously exported form HTML.', importHtml: 'Import from HTML', newForm: 'New form', newFormTitle: 'Create a new form?', newFormBody: 'The form currently being edited will be replaced with a blank form.', newFormCreated: 'Created a new form', importReplaceTitle: 'Import this HTML?', importReplaceBody: 'The current form will be replaced by the form contained in this HTML.', importInvalid: 'Could not read a supported HTML exported by Local Form Builder.', importTooLarge: 'The HTML file is too large.', importLoaded: 'Imported the form from HTML', importVersion: 'Editing as form version {version}', draftChecking: 'Checking auto-save…', draftSaved: 'This form is automatically saved on this device', draftUnavailable: 'Builder auto-save is not available in this environment', draftFoundTitle: 'A previous form is available', draftFoundBody: 'A form you were editing earlier is stored on this device.', continueDraft: 'Continue editing', startNew: 'Start new', draftRestored: 'Restored the previous form', paletteInputs: 'Inputs', paletteChoices: 'Choices', paletteLayout: 'Layout',
@@ -1333,15 +1356,19 @@ SOFTWARE.</pre>
         const root = $('#appToast');
         const message = $('#appToastMessage');
         const action = $('#appToastAction');
+        const noticeHome = root.parentNode;
         let timer = 0;
         let actionHandler = null;
         function dismiss() {
           clearTimeout(timer);
           timer = 0;
           root.classList.remove('show');
+          action.hidden = true;
           actionHandler = null;
         }
-        function show({ message: text = '', actionLabel = '', onAction = null, duration = 3400, tone = 'default' } = {}) {
+        function show({ message: text = '', actionLabel = '', onAction = null, duration = 3400, tone = 'default', inHeader = false } = {}) {
+          const host = inHeader ? $('.app-header .brand') : noticeHome;
+          if (host && root.parentNode !== host) host.append(root);
           clearTimeout(timer);
           message.textContent = String(text);
           root.dataset.tone = tone;
@@ -1702,6 +1729,7 @@ SOFTWARE.</pre>
         $('#formDescriptionPreview').textContent = description;
         $('#formDescriptionPreview').hidden = !description;
         $('#fieldCount').textContent = new Intl.NumberFormat(language).format(state.form.fields.length);
+        $('[data-i18n="fieldCountSuffix"]').textContent = t(state.form.fields.length === 1 ? 'fieldCountSingle' : 'fieldCountSuffix');
         $('#emptyState').hidden = state.form.fields.length > 0 || state.canvasMode === 'preview';
         const list = $('#fieldList');
         list.hidden = state.form.fields.length === 0;
@@ -1844,8 +1872,7 @@ SOFTWARE.</pre>
         state.selectedId = field.id;
         if (options.closeQuickAdd !== false) setQuickAddOpen(false);
         renderAll();
-        AppToast.show({ message: t('fieldAdded'), duration: 1800 });
-        announce(t('fieldAdded'));
+        AppToast.show({ message: t('fieldAdded'), inHeader: true, duration: 1800 });
         if (matchMedia('(max-width: 600px)').matches) mobileNav.showPage('form');
         requestAnimationFrame(() => document.querySelector(`[data-field-id="${CSS.escape(field.id)}"]`)?.focus({ preventScroll: true }));
       }
@@ -2791,7 +2818,7 @@ SOFTWARE.</pre>
           '    </article>',
           '  </main>',
           '  <footer class="meta"><div id="privacyText"></div><strong id="createdText"></strong></footer>',
-          `<div class="meta"><details class="viewer-license"><summary><span lang="ja">フォーム用コードのライセンス</span><span lang="en">Form software license</span></summary><p lang="ja">設問や入力した回答の権利は、それぞれの権利者に帰属します。</p><p lang="en">Questions and responses belong to their respective rights holders.</p><p>Local Form Builder v1.1.0 · MIT License</p><p><a data-bk-source href="https://github.com/ttomohisa/htmlapps-local-form-builder" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-local-form-builder</a></p><pre>MIT License&#10;&#10;Copyright (c) 2026 ttomohisa&#10;&#10;Permission is hereby granted, free of charge, to any person obtaining a copy&#10;of this software and associated documentation files (the &quot;Software&quot;), to deal&#10;in the Software without restriction, including without limitation the rights&#10;to use, copy, modify, merge, publish, distribute, sublicense, and/or sell&#10;copies of the Software, and to permit persons to whom the Software is&#10;furnished to do so, subject to the following conditions:&#10;&#10;The above copyright notice and this permission notice shall be included in all&#10;copies or substantial portions of the Software.&#10;&#10;THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR&#10;IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,&#10;FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE&#10;AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER&#10;LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,&#10;OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE&#10;SOFTWARE.</pre></details></div>`,
+          `<div class="meta"><details class="viewer-license"><summary><span lang="ja">フォーム用コードのライセンス</span><span lang="en">Form software license</span></summary><p lang="ja">設問や入力した回答の権利は、それぞれの権利者に帰属します。</p><p lang="en">Questions and responses belong to their respective rights holders.</p><p>Local Form Builder v1.1.1 · MIT License</p><p><a data-bk-source href="https://github.com/ttomohisa/htmlapps-local-form-builder" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-local-form-builder</a></p><pre>MIT License&#10;&#10;Copyright (c) 2026 ttomohisa&#10;&#10;Permission is hereby granted, free of charge, to any person obtaining a copy&#10;of this software and associated documentation files (the &quot;Software&quot;), to deal&#10;in the Software without restriction, including without limitation the rights&#10;to use, copy, modify, merge, publish, distribute, sublicense, and/or sell&#10;copies of the Software, and to permit persons to whom the Software is&#10;furnished to do so, subject to the following conditions:&#10;&#10;The above copyright notice and this permission notice shall be included in all&#10;copies or substantial portions of the Software.&#10;&#10;THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR&#10;IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,&#10;FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE&#10;AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER&#10;LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,&#10;OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE&#10;SOFTWARE.</pre></details></div>`,
           `  <script id="local-form-schema" type="application/json">${schemaJson}${scriptClose}`,
           `  <script>${GENERATED_FORM_RUNTIME}${scriptClose}`,
           '</body>',
@@ -3138,6 +3165,7 @@ SOFTWARE.</pre>
       document.addEventListener('keydown', event => { if (event.key === 'Escape' && !$('#quickAddPanel').hidden && !document.querySelector?.('dialog:modal')) closeQuickAddAndRestoreFocus(); });
 
       $('#languageButton').addEventListener('click', () => {
+        if ($('.app-header #appToast.show')) AppToast.dismiss();
         const previousLanguage = language;
         language = language === 'ja' ? 'en' : 'ja';
         refreshPreviewErrorLanguage(previousLanguage);

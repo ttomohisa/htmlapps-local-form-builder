@@ -218,3 +218,7 @@ Licensed under the [MIT License](LICENSE).
 ## Version and licensing
 
 In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard. The exported HTML includes the license for the viewer code. The original rights holders retain their rights in the supplied content.
+
+## v1.1.1
+
+Show the field confirmation in the header. The new field can be edited or duplicated immediately, including after rotation. The English field count now uses the singular for one field.

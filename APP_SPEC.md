@@ -5,7 +5,7 @@
 - **Name:** Local Form Builder
 - **Japanese name:** ローカルフォーム作成
 - **Slug:** `local-form-builder`
-- **Current version:** `1.1.0`
+- **Current version:** `1.1.1`
 - **One-sentence purpose:** Build a local-first form in the browser, configure validation, preview the real controls, and export the form itself as a portable standalone HTML file.
 - **Primary users:** People creating event sheets, inspection forms, surveys, checklists, and interview sheets for use on PCs, phones, or tablets without a cloud form service.
 - **Release artifacts:** `dist/index.html` and `dist/index.self-extract.html`
@@ -568,3 +568,7 @@ Future work should be driven by real usage rather than delaying the stable relea
 - Test both languages with a keyboard, a narrow viewport and a clean offline browser. Verify the last line of the license is reachable, Escape closes Help and keyboard focus returns to the trigger.
 - Keep `src/app-info.json` aligned with `LICENSE`, the repository configuration and the actual distributed components. The builder reads these files locally through `scripts/expand-app-info.ps1`. Review the original attribution, license, notice, applicable source and distribution terms before changing a component or its recorded digest. Bundled text hashes use UTF-8 without BOM, trimmed and with LF line endings.
 - Keep the viewer license and credits in recipient HTML. Check the exported file in another offline browser context. Do not apply the software license to the user’s content.
+
+## v1.1.1 — Interaction requirements
+
+Show the field confirmation in the header. The new field can be edited or duplicated immediately, including after rotation. The English field count now uses the singular for one field.
