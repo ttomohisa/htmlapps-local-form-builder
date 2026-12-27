@@ -5,7 +5,7 @@
 - **Name:** Local Form Builder
 - **Japanese name:** ローカルフォーム作成
 - **Slug:** `local-form-builder`
-- **Current version:** `1.1.1`
+- **Current version:** `1.1.2`
 - **One-sentence purpose:** Build a local-first form in the browser, configure validation, preview the real controls, and export the form itself as a portable standalone HTML file.
 - **Primary users:** People creating event sheets, inspection forms, surveys, checklists, and interview sheets for use on PCs, phones, or tablets without a cloud form service.
 - **Release artifacts:** `dist/index.html` and `dist/index.self-extract.html`
@@ -572,3 +572,7 @@ Future work should be driven by real usage rather than delaying the stable relea
 ## v1.1.1 — Interaction requirements
 
 Show the field confirmation in the header. The new field can be edited or duplicated immediately, including after rotation. The English field count now uses the singular for one field.
+
+## v1.1.2 — Interaction requirements
+
+Input fields, text areas and menus now expose their field names in the form preview.
