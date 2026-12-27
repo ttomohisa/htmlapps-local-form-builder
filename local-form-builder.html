@@ -1109,7 +1109,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre>
         </details>
-        <div data-bk-info data-name="Local Form Builder" data-version="1.1.1" data-built="2026-12-26 07:31 UTC" data-revision="" data-variant="">
+        <div data-bk-info data-name="Local Form Builder" data-version="1.1.2" data-built="2026-12-27 13:53 UTC" data-revision="" data-variant="">
           <p class="bk-credit">Copyright (c) 2026 ttomohisa</p>
           <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><a data-bk-source href="https://github.com/ttomohisa/htmlapps-local-form-builder" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-local-form-builder</a></div>
           <div class="bk-actions">
@@ -1130,8 +1130,8 @@ SOFTWARE.</pre>
     (() => {
       'use strict';
 
-      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Local Form Builder","nameJa":"ローカルフォーム作成","slug":"local-form-builder","version":"1.1.1","description":"Build forms locally, export them as portable standalone HTML files, and manage responses on the device without a cloud form service.","descriptionJa":"フォームをブラウザー内で作成し、持ち運べる単一HTMLとして書き出し、回答も端末内で管理できる完全ローカルのフォームビルダーです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-local-form-builder"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
-      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-26T07:31:56.1315785Z","app":{"name":"Local Form Builder","slug":"local-form-builder","version":"1.1.1"},"dependencies":[]};
+      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Local Form Builder","nameJa":"ローカルフォーム作成","slug":"local-form-builder","version":"1.1.2","description":"Build forms locally, export them as portable standalone HTML files, and manage responses on the device without a cloud form service.","descriptionJa":"フォームをブラウザー内で作成し、持ち運べる単一HTMLとして書き出し、回答も端末内で管理できる完全ローカルのフォームビルダーです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-local-form-builder"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
+      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-27T13:53:12.5128666Z","app":{"name":"Local Form Builder","slug":"local-form-builder","version":"1.1.2"},"dependencies":[]};
       const assetBundle = {"schemaVersion":2,"dependencies":{}};
       const blobUrls = new Set();
       const assetByteCache = new Map();
@@ -1552,17 +1552,18 @@ SOFTWARE.</pre>
           const options = normalizedOptions(field).map(option => `<label class="preview-choice"><input type="${inputType}" ${defaults.includes(option) ? 'checked' : ''} disabled> <span>${escapeHtml(option)}</span></label>`).join('');
           return `<div class="field-label">${escapeHtml(field.label)}${required}</div><div class="preview-choice-list">${options}</div>${helper}`;
         }
-        const label = `<div class="field-label">${escapeHtml(field.label)}${required}</div>`;
+        const fieldName = escapeHtml(field.label.trim() || t('fieldLabel'));
+      const label = `<div class="field-label">${escapeHtml(field.label)}${required}</div>`;
         const placeholder = escapeHtml(field.placeholder || '');
         const defaultValue = escapeHtml(field.defaultValue ?? '');
-        if (field.type === 'textarea') return `${label}<textarea class="preview-textarea" disabled placeholder="${placeholder}">${defaultValue}</textarea>${helper}`;
+        if (field.type === 'textarea') return `${label}<textarea class="preview-textarea" aria-label="${fieldName}" disabled placeholder="${placeholder}">${defaultValue}</textarea>${helper}`;
         if (field.type === 'select') {
           const options = normalizedOptions(field).map(option => `<option ${field.defaultValue === option ? 'selected' : ''}>${escapeHtml(option)}</option>`).join('');
-          return `${label}<select class="preview-select" disabled><option value="">${escapeHtml(t('noDefault'))}</option>${options}</select>${helper}`;
+          return `${label}<select class="preview-select" aria-label="${fieldName}" disabled><option value="">${escapeHtml(t('noDefault'))}</option>${options}</select>${helper}`;
         }
         const inputType = ['email', 'tel', 'number', 'date', 'time'].includes(field.type) ? field.type : 'text';
         const inputClass = field.type === 'number' ? 'preview-number' : 'preview-input';
-        return `${label}<input class="${inputClass}" type="${inputType}" disabled value="${defaultValue}" placeholder="${placeholder}">${helper}`;
+        return `${label}<input class="${inputClass}" aria-label="${fieldName}" type="${inputType}" disabled value="${defaultValue}" placeholder="${placeholder}">${helper}`;
       }
 
       function escapeHtml(value) {
@@ -2818,7 +2819,7 @@ SOFTWARE.</pre>
           '    </article>',
           '  </main>',
           '  <footer class="meta"><div id="privacyText"></div><strong id="createdText"></strong></footer>',
-          `<div class="meta"><details class="viewer-license"><summary><span lang="ja">フォーム用コードのライセンス</span><span lang="en">Form software license</span></summary><p lang="ja">設問や入力した回答の権利は、それぞれの権利者に帰属します。</p><p lang="en">Questions and responses belong to their respective rights holders.</p><p>Local Form Builder v1.1.1 · MIT License</p><p><a data-bk-source href="https://github.com/ttomohisa/htmlapps-local-form-builder" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-local-form-builder</a></p><pre>MIT License&#10;&#10;Copyright (c) 2026 ttomohisa&#10;&#10;Permission is hereby granted, free of charge, to any person obtaining a copy&#10;of this software and associated documentation files (the &quot;Software&quot;), to deal&#10;in the Software without restriction, including without limitation the rights&#10;to use, copy, modify, merge, publish, distribute, sublicense, and/or sell&#10;copies of the Software, and to permit persons to whom the Software is&#10;furnished to do so, subject to the following conditions:&#10;&#10;The above copyright notice and this permission notice shall be included in all&#10;copies or substantial portions of the Software.&#10;&#10;THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR&#10;IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,&#10;FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE&#10;AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER&#10;LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,&#10;OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE&#10;SOFTWARE.</pre></details></div>`,
+          `<div class="meta"><details class="viewer-license"><summary><span lang="ja">フォーム用コードのライセンス</span><span lang="en">Form software license</span></summary><p lang="ja">設問や入力した回答の権利は、それぞれの権利者に帰属します。</p><p lang="en">Questions and responses belong to their respective rights holders.</p><p>Local Form Builder v1.1.2 · MIT License</p><p><a data-bk-source href="https://github.com/ttomohisa/htmlapps-local-form-builder" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-local-form-builder</a></p><pre>MIT License&#10;&#10;Copyright (c) 2026 ttomohisa&#10;&#10;Permission is hereby granted, free of charge, to any person obtaining a copy&#10;of this software and associated documentation files (the &quot;Software&quot;), to deal&#10;in the Software without restriction, including without limitation the rights&#10;to use, copy, modify, merge, publish, distribute, sublicense, and/or sell&#10;copies of the Software, and to permit persons to whom the Software is&#10;furnished to do so, subject to the following conditions:&#10;&#10;The above copyright notice and this permission notice shall be included in all&#10;copies or substantial portions of the Software.&#10;&#10;THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR&#10;IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,&#10;FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE&#10;AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER&#10;LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,&#10;OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE&#10;SOFTWARE.</pre></details></div>`,
           `  <script id="local-form-schema" type="application/json">${schemaJson}${scriptClose}`,
           `  <script>${GENERATED_FORM_RUNTIME}${scriptClose}`,
           '</body>',

@@ -222,3 +222,7 @@ In Help, open **About this app** for the version, UTC build time, full app licen
 ## v1.1.1
 
 Show the field confirmation in the header. The new field can be edited or duplicated immediately, including after rotation. The English field count now uses the singular for one field.
+
+## v1.1.2
+
+Input fields, text areas and menus now expose their field names in the form preview.

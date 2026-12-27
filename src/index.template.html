@@ -1552,17 +1552,18 @@ SOFTWARE.</pre>
           const options = normalizedOptions(field).map(option => `<label class="preview-choice"><input type="${inputType}" ${defaults.includes(option) ? 'checked' : ''} disabled> <span>${escapeHtml(option)}</span></label>`).join('');
           return `<div class="field-label">${escapeHtml(field.label)}${required}</div><div class="preview-choice-list">${options}</div>${helper}`;
         }
-        const label = `<div class="field-label">${escapeHtml(field.label)}${required}</div>`;
+        const fieldName = escapeHtml(field.label.trim() || t('fieldLabel'));
+      const label = `<div class="field-label">${escapeHtml(field.label)}${required}</div>`;
         const placeholder = escapeHtml(field.placeholder || '');
         const defaultValue = escapeHtml(field.defaultValue ?? '');
-        if (field.type === 'textarea') return `${label}<textarea class="preview-textarea" disabled placeholder="${placeholder}">${defaultValue}</textarea>${helper}`;
+        if (field.type === 'textarea') return `${label}<textarea class="preview-textarea" aria-label="${fieldName}" disabled placeholder="${placeholder}">${defaultValue}</textarea>${helper}`;
         if (field.type === 'select') {
           const options = normalizedOptions(field).map(option => `<option ${field.defaultValue === option ? 'selected' : ''}>${escapeHtml(option)}</option>`).join('');
-          return `${label}<select class="preview-select" disabled><option value="">${escapeHtml(t('noDefault'))}</option>${options}</select>${helper}`;
+          return `${label}<select class="preview-select" aria-label="${fieldName}" disabled><option value="">${escapeHtml(t('noDefault'))}</option>${options}</select>${helper}`;
         }
         const inputType = ['email', 'tel', 'number', 'date', 'time'].includes(field.type) ? field.type : 'text';
         const inputClass = field.type === 'number' ? 'preview-number' : 'preview-input';
-        return `${label}<input class="${inputClass}" type="${inputType}" disabled value="${defaultValue}" placeholder="${placeholder}">${helper}`;
+        return `${label}<input class="${inputClass}" aria-label="${fieldName}" type="${inputType}" disabled value="${defaultValue}" placeholder="${placeholder}">${helper}`;
       }
 
       function escapeHtml(value) {
